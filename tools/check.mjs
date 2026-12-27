@@ -1,0 +1,43 @@
+import assert from 'node:assert/strict'
+import {readFileSync} from 'node:fs'
+import {createCanvas,GlobalFonts} from '@napi-rs/canvas'
+import {cities,home,styles,texture,draw,frame,prepare,contains} from '../poster.mjs'
+
+GlobalFonts.registerFromPath('fonts/CaveatBrush-Regular.ttf','Brush')
+GlobalFonts.registerFromPath('fonts/Kalam-Bold.ttf','Kalam')
+const canvas=createCanvas(200,250)
+const tiles=Object.keys(styles).map(style=>texture(createCanvas,style))
+for(const city in cities){
+  const read=s=>JSON.parse(readFileSync(`data/${city}${s}.json`))
+  const map=prepare(read(''),read('-layers'))
+  const center=home(city)
+  for(const area of map.areas){
+    assert(area.anchors.every(p=>contains(area,p)),`${city}: misplaced ${area.name}`)
+  }
+  const moving={city,center,zoom:2}
+  const start=frame(moving)
+  for(const dx of [5,10,20,10,0]){
+    moving.center=start.point(500-dx,510)
+    const [x]=frame(moving).project(center)
+    assert(Math.abs(x-500-dx)<1e-6,`${city}: drag drift at ${dx}`)
+  }
+  const images=new Set()
+  for(const [index,style] of Object.keys(styles).entries()){
+    const d={city,center,caption:'À la maison',marker:center,zoom:2,style}
+    const {point,project}=frame(d)
+    assert.deepEqual(point(...project(center)),center)
+    draw(canvas,map,d,tiles[index])
+    const ctx=canvas.getContext('2d')
+    const title=ctx.getImageData(0,197,200,30).data
+    let ink=0
+    for(let i=0;i<title.length;i+=4)if(title[i]<90)ink++
+    assert(ink>350,`${city}: missing city lettering`)
+    const pixels=ctx.getImageData(8,8,184,188).data
+    let colored=0
+    for(let i=0;i<pixels.length;i+=4)if(Math.max(...pixels.subarray(i,i+3))-Math.min(...pixels.subarray(i,i+3))>65)colored++
+    assert(colored>2000,`${city} ${style}: empty or faded print`)
+    images.add(pixels.reduce((sum,n)=>sum+n,0))
+  }
+  assert.equal(images.size,2)
+  console.log(city,map.areas.length,'areas, two distinct prints')
+}
