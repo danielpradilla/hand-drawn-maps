@@ -164,7 +164,7 @@ $('search').onsubmit=async e=>{
   if(index>=0)return focusArea(index)
   $('notice').textContent='Looking up address…'
   try{
-    const reply=await fetch('search.php',{method:'POST',headers:{'X-Paper-Atlas':'address'},body:text,signal:AbortSignal.timeout(15000)})
+    const reply=await fetch('search.php',{method:'POST',headers:{'X-Paper-Atlas':'address'},body:new URLSearchParams({q:text}),signal:AbortSignal.timeout(15000)})
     if(token!==searchId)return
     if(reply.status===429){$('notice').textContent='Please wait a second, then search again.';return}
     if(!reply.ok)throw Error('Address lookup unavailable')

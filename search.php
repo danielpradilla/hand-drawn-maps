@@ -10,7 +10,8 @@ function failSearch(int $code): never {
 }
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') failSearch(405);
 if (($_SERVER['HTTP_X_PAPER_ATLAS'] ?? '') !== 'address') failSearch(403);
-$query = trim(file_get_contents('php://input', false, null, 0, 641));
+if (!is_string($_POST['q'] ?? null)) failSearch(400);
+$query = trim($_POST['q']);
 if ($query === '' || strlen($query) > 640 || !preg_match('//u', $query)) failSearch(400);
 
 // Bound requests to Photon's public demo across all visitors on this host.
