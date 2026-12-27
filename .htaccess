@@ -1,0 +1,3 @@
+Options -Indexes
+AddType text/javascript .mjs
+AddType application/json .json

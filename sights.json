@@ -1,0 +1,560 @@
+{
+  "tokyo": [
+    {"name":"Kōkyo (Imperial Palace)","point":[139.7527,35.6824],"kind":"castle"},
+    {"name":"Tokyo Tower","point":[139.745556,35.658611],"kind":"tower"},
+    {"name":"Meiji Jingū","point":[139.699167,35.676111],"kind":"temple"},
+    {"name":"Ueno Park","point":[139.771111,35.712222],"kind":"park"}
+  ],
+  "rome": [
+    {"name":"Colosseum","point":[12.4922,41.8903],"kind":"theatre"},
+    {"name":"Castel Sant'Angelo","point":[12.4663,41.9031],"kind":"castle"},
+    {"name":"Trevi Fountain","point":[12.483056,41.900833],"kind":"fountain"},
+    {"name":"Villa Borghese","point":[12.492222,41.914167],"kind":"garden"}
+  ],
+  "milan": [
+    {"name":"Duomo di Milano","point":[9.191389,45.464167],"kind":"cathedral"},
+    {"name":"Milano Centrale","point":[9.203611,45.486111],"kind":"station"},
+    {"name":"Sforza Castle","point":[9.178611,45.47],"kind":"castle"},
+    {"name":"UniCredit Tower","point":[9.189879,45.483845],"kind":"tower"}
+  ],
+  "singapore": [
+    {"name":"National Gallery Singapore","point":[103.85186,1.29049],"kind":"museum"},
+    {"name":"Gardens by the Bay","point":[103.865,1.284722],"kind":"garden"},
+    {"name":"Sultan Mosque","point":[103.859,1.3022],"kind":"mosque"},
+    {"name":"Tanjong Pagar Park","point":[103.846667,1.276528],"kind":"park"}
+  ],
+  "seoul": [
+    {"name":"Namsan Seoul Tower","point":[126.988276,37.551216],"kind":"tower"},
+    {"name":"National Palace Museum of Korea","point":[126.975278,37.576667],"kind":"museum"},
+    {"name":"Gwangjang Market","point":[126.999,37.57],"kind":"market"},
+    {"name":"Myeongdong Cathedral","point":[126.9873,37.5633],"kind":"cathedral"}
+  ],
+  "osaka": [
+    {"name":"Osaka Castle","point":[135.525833,34.687222],"kind":"castle"},
+    {"name":"National Bunraku Theatre","point":[135.508611,34.6675],"kind":"theatre"},
+    {"name":"National Museum of Art, Osaka","point":[135.492024,34.691786],"kind":"museum"},
+    {"name":"Umeda Sky Building","point":[135.489722,34.705278],"kind":"tower"}
+  ],
+  "dubai": [
+    {"name":"Burj Khalifa","point":[55.2742,25.1972],"kind":"tower"},
+    {"name":"Etihad Museum","point":[55.269167,25.241389],"kind":"museum"},
+    {"name":"Dubai Creek","point":[55.316667,25.255833],"kind":"ferry"},
+    {"name":"Museum of the Future","point":[55.2821,25.21912],"kind":"museum"}
+  ],
+  "losangeles": [
+    {"name":"Hollywood Bowl","point":[-118.338889,34.112778],"kind":"theatre"},
+    {"name":"Griffith Observatory","point":[-118.300333,34.118333],"kind":"viewpoint"},
+    {"name":"La Brea Tar Pits","point":[-118.356,34.0628],"kind":"monument"},
+    {"name":"Hollywood Sign","point":[-118.321592,34.134061],"kind":"monument"}
+  ],
+  "istanbul": [
+    {"name":"Dolmabahçe Palace","point":[29.001667,41.039444],"kind":"castle"},
+    {"name":"Kariye Mosque","point":[28.93903,41.03122],"kind":"mosque"},
+    {"name":"Hagia Sophia","point":[28.98,41.008333],"kind":"mosque"},
+    {"name":"Süleymaniye Mosque","point":[28.963889,41.016111],"kind":"mosque"}
+  ],
+  "taipei": [
+    {"name":"Taipei 101","point":[121.5647,25.0336],"kind":"tower"},
+    {"name":"Chiang Kai-shek Memorial Hall","point":[121.521667,25.034444],"kind":"monument"},
+    {"name":"Daan Forest Park","point":[121.536137,25.02973],"kind":"park"},
+    {"name":"Shilin Night Market","point":[121.5254,25.0866],"kind":"market"}
+  ],
+  "hongkong": [
+    {"name":"Hong Kong Museum of Art","point":[114.172025,22.293547],"kind":"museum"},
+    {"name":"Victoria Peak","point":[114.143889,22.275556],"kind":"viewpoint"},
+    {"name":"Tin Hau Temple Complex, Yau Ma Tei","point":[114.170684,22.30991],"kind":"temple"},
+    {"name":"Hong Kong Palace Museum","point":[114.1556,22.3021],"kind":"museum"}
+  ],
+  "kyoto": [
+    {"name":"Nijō Castle","point":[135.7475,35.014167],"kind":"castle"},
+    {"name":"Kinkaku-ji","point":[135.7285,35.0395],"kind":"temple"},
+    {"name":"Fushimi Inari-taisha","point":[135.772778,34.967222],"kind":"temple"},
+    {"name":"Kyoto Tower","point":[135.759167,34.9875],"kind":"tower"}
+  ],
+  "bangkok": [
+    {"name":"Grand Palace","point":[100.492,13.7501],"kind":"castle"},
+    {"name":"Lumphini Park","point":[100.541667,13.730556],"kind":"park"},
+    {"name":"Wat Saket","point":[100.508333,13.753889],"kind":"temple"},
+    {"name":"Jim Thompson House","point":[100.528333,13.749167],"kind":"museum"}
+  ],
+  "orlando": [
+    {"name":"Universal Studios Florida","point":[-81.467,28.4752],"kind":"theme_park"},
+    {"name":"SeaWorld Orlando","point":[-81.4625,28.410833],"kind":"theme_park"},
+    {"name":"ICON Park","point":[-81.4693,28.4432],"kind":"viewpoint"},
+    {"name":"Dezerland Park Orlando","point":[-81.447867,28.4685],"kind":"theme_park"}
+  ],
+  "munich": [
+    {"name":"Deutsches Museum","point":[11.5833,48.13],"kind":"museum"},
+    {"name":"Nymphenburg Palace","point":[11.503611,48.158056],"kind":"castle"},
+    {"name":"Englischer Garten","point":[11.591944,48.152778],"kind":"park"},
+    {"name":"Bavarian National Museum","point":[11.591111,48.143056],"kind":"museum"}
+  ],
+  "florence": [
+    {"name":"Duomo di Firenze","point":[11.256944,43.773056],"kind":"cathedral"},
+    {"name":"Boboli Gardens","point":[11.248333,43.7625],"kind":"garden"},
+    {"name":"San Miniato al Monte","point":[11.264731,43.759758],"kind":"cathedral"},
+    {"name":"Bardini Gardens","point":[11.257358,43.763747],"kind":"garden"}
+  ],
+  "kualalumpur": [
+    {"name":"Petronas Towers","point":[101.7117,3.1578],"kind":"tower"},
+    {"name":"Central Market, Kuala Lumpur","point":[101.6956,3.1458],"kind":"market"},
+    {"name":"Thean Hou Temple","point":[101.687778,3.121667],"kind":"temple"},
+    {"name":"Perdana Botanical Gardens","point":[101.68466,3.143],"kind":"garden"}
+  ],
+  "athens": [
+    {"name":"Parthenon","point":[23.7266,37.9715],"kind":"temple"},
+    {"name":"National Archaeological Museum, Athens","point":[23.732222,37.989167],"kind":"museum"},
+    {"name":"Mount Lycabettus","point":[23.741667,37.977778],"kind":"viewpoint"},
+    {"name":"Panathenaic Stadium","point":[23.741111,37.968333],"kind":"stadium"}
+  ],
+  "lisbon": [
+    {"name":"Belém Tower","point":[-9.216111,38.691667],"kind":"tower"},
+    {"name":"São Jorge Castle","point":[-9.133611,38.713889],"kind":"castle"},
+    {"name":"Edward VII Park","point":[-9.152778,38.728333],"kind":"park"},
+    {"name":"Time Out Market Lisboa","point":[-9.145556,38.706944],"kind":"market"}
+  ],
+  "lasvegas": [
+    {"name":"Fountains of Bellagio","point":[-115.173866,36.112904],"kind":"fountain"},
+    {"name":"The Strat","point":[-115.155389,36.147386],"kind":"tower"},
+    {"name":"Shark Reef Aquarium","point":[-115.176544,36.090333],"kind":"aquarium"},
+    {"name":"National Atomic Testing Museum","point":[-115.1486,36.11416],"kind":"museum"}
+  ],
+  "sydney": [
+    {"name":"Sydney Opera House","point":[151.21514,-33.85681],"kind":"theatre"},
+    {"name":"St Mary's Cathedral, Sydney","point":[151.213333,-33.871111],"kind":"cathedral"},
+    {"name":"Taronga Zoo","point":[151.241111,-33.843333],"kind":"zoo"},
+    {"name":"Australian National Maritime Museum","point":[151.198611,-33.869167],"kind":"museum"}
+  ],
+  "melbourne": [
+    {"name":"Flinders Street railway station","point":[144.96681,-37.818078],"kind":"station"},
+    {"name":"Melbourne Cricket Ground","point":[144.983333,-37.82],"kind":"stadium"},
+    {"name":"Melbourne Museum","point":[144.971445,-37.803337],"kind":"museum"},
+    {"name":"Queen Victoria Market","point":[144.9569,-37.807],"kind":"market"}
+  ],
+  "venice": [
+    {"name":"Rialto Bridge","point":[12.336,45.438],"kind":"bridge"},
+    {"name":"Peggy Guggenheim Collection","point":[12.331111,45.430556],"kind":"museum"},
+    {"name":"San Giorgio Maggiore","point":[12.3433,45.4293],"kind":"cathedral"},
+    {"name":"Venetian Arsenal","point":[12.353056,45.435278],"kind":"monument"}
+  ],
+  "vienna": [
+    {"name":"St. Stephen's Cathedral, Vienna","point":[16.373,48.2085],"kind":"cathedral"},
+    {"name":"Schönbrunn Palace","point":[16.311865,48.184516],"kind":"castle"},
+    {"name":"Karlskirche","point":[16.3719,48.198281],"kind":"cathedral"},
+    {"name":"Vienna Transport Museum Remise","point":[16.40836,48.19657],"kind":"museum"}
+  ],
+  "prague": [
+    {"name":"Charles Bridge","point":[14.411944,50.086389],"kind":"bridge"},
+    {"name":"Vyšehrad","point":[14.419444,50.064167],"kind":"castle"},
+    {"name":"National Museum (Prague)","point":[14.430797,50.078831],"kind":"museum"},
+    {"name":"Petřín Lookout Tower","point":[14.39505,50.083544],"kind":"tower"}
+  ],
+  "dublin": [
+    {"name":"Dublin Castle","point":[-6.2675,53.3429],"kind":"castle"},
+    {"name":"Kilmainham Gaol","point":[-6.309444,53.341667],"kind":"museum"},
+    {"name":"Croke Park","point":[-6.2511,53.3608],"kind":"stadium"},
+    {"name":"National Gallery of Ireland","point":[-6.252554,53.340914],"kind":"museum"}
+  ],
+  "shanghai": [
+    {"name":"Oriental Pearl Tower","point":[121.494717,31.241669],"kind":"tower"},
+    {"name":"Jing'an Temple","point":[121.445314,31.223493],"kind":"temple"},
+    {"name":"Jade Buddha Temple","point":[121.440528,31.243192],"kind":"temple"},
+    {"name":"Yu Garden","point":[121.4875,31.229167],"kind":"garden"}
+  ],
+  "sanfrancisco": [
+    {"name":"Golden Gate Bridge","point":[-122.478611,37.819722],"kind":"bridge"},
+    {"name":"Coit Tower","point":[-122.405833,37.8025],"kind":"tower"},
+    {"name":"Palace of Fine Arts","point":[-122.448333,37.802778],"kind":"castle"},
+    {"name":"Alcatraz Island","point":[-122.422778,37.826667],"kind":"monument"}
+  ],
+  "miami": [
+    {"name":"South Beach","point":[-80.136262,25.781875],"kind":"beach"},
+    {"name":"Freedom Tower (Miami)","point":[-80.189722,25.78],"kind":"tower"},
+    {"name":"Miami Beach Botanical Garden","point":[-80.135694,25.795806],"kind":"garden"},
+    {"name":"Jungle Island","point":[-80.1742,25.7861],"kind":"zoo"}
+  ],
+  "frankfurt": [
+    {"name":"Frankfurt Cathedral","point":[8.685,50.110556],"kind":"cathedral"},
+    {"name":"Palmengarten","point":[8.655556,50.123611],"kind":"garden"},
+    {"name":"Frankfurt Zoological Garden","point":[8.703139,50.115583],"kind":"zoo"},
+    {"name":"Städel Museum","point":[8.67388,50.10322],"kind":"museum"}
+  ],
+  "copenhagen": [
+    {"name":"Tivoli Gardens","point":[12.568333,55.673611],"kind":"theme_park"},
+    {"name":"Amalienborg","point":[12.593333,55.684028],"kind":"castle"},
+    {"name":"Copenhagen Zoo","point":[12.521389,55.672778],"kind":"zoo"},
+    {"name":"Rosenborg Castle","point":[12.577778,55.685556],"kind":"castle"}
+  ],
+  "toronto": [
+    {"name":"CN Tower","point":[-79.387083,43.642556],"kind":"tower"},
+    {"name":"Royal Ontario Museum","point":[-79.394809,43.667679],"kind":"museum"},
+    {"name":"Art Gallery of Ontario","point":[-79.392778,43.653611],"kind":"museum"},
+    {"name":"St. Michael's Cathedral Basilica","point":[-79.377,43.655],"kind":"cathedral"}
+  ],
+  "washingtondc": [
+    {"name":"Lincoln Memorial","point":[-77.050139,38.889278],"kind":"monument"},
+    {"name":"United States Capitol","point":[-77.008889,38.889722],"kind":"monument"},
+    {"name":"Washington National Cathedral","point":[-77.070833,38.930556],"kind":"cathedral"},
+    {"name":"Washington Monument","point":[-77.035278,38.889444],"kind":"monument"}
+  ],
+  "guangzhou": [
+    {"name":"Canton Tower","point":[113.318889,23.108889],"kind":"tower"},
+    {"name":"Sun Yat-sen Memorial Hall (Guangzhou)","point":[113.265004,23.134978],"kind":"monument"},
+    {"name":"Sacred Heart Cathedral (Guangzhou)","point":[113.254833,23.117317],"kind":"cathedral"},
+    {"name":"Nengren Temple (Guangzhou)","point":[113.306671,23.174859],"kind":"temple"}
+  ],
+  "beijing": [
+    {"name":"Temple of Heaven","point":[116.4066,39.8822],"kind":"temple"},
+    {"name":"Forbidden City","point":[116.390833,39.916944],"kind":"castle"},
+    {"name":"Beijing Zoo","point":[116.333333,39.938611],"kind":"zoo"},
+    {"name":"Lama Temple","point":[116.411111,39.946944],"kind":"temple"}
+  ],
+  "hamburg": [
+    {"name":"Elbphilharmonie","point":[9.98417,53.54139],"kind":"theatre"},
+    {"name":"Hamburger Kunsthalle","point":[10.003056,53.555],"kind":"museum"},
+    {"name":"Planten un Blomen","point":[9.98333,53.56111],"kind":"park"},
+    {"name":"St. Matthew's Church, Hamburg","point":[10.010556,53.588889],"kind":"cathedral"}
+  ],
+  "saopaulo": [
+    {"name":"São Paulo Cathedral","point":[-46.63434,-23.551168],"kind":"cathedral"},
+    {"name":"Ibirapuera Park","point":[-46.658889,-23.588333],"kind":"park"},
+    {"name":"São Paulo Museum of Art","point":[-46.6558,-23.5611],"kind":"museum"},
+    {"name":"Independence Park (São Paulo)","point":[-46.61,-23.584],"kind":"park"}
+  ],
+  "pattayachonburi": [
+    {"name":"Sanctuary of Truth","point":[100.888889,12.972778],"kind":"temple"},
+    {"name":"Jomtien Beach","point":[100.873056,12.895833],"kind":"beach"},
+    {"name":"Pattaya Beach","point":[100.889,12.9357],"kind":"beach"},
+    {"name":"Pattaya railway station","point":[100.9093,12.9402],"kind":"station"}
+  ],
+  "shenzhen": [
+    {"name":"Lianhuashan Park","point":[114.05,22.555],"kind":"park"},
+    {"name":"Shenzhen Museum","point":[114.0568,22.5465],"kind":"museum"},
+    {"name":"Shenzhen International Garden and Flower Expo Park","point":[114.010237,22.544155],"kind":"garden"},
+    {"name":"Shenzhen Christian Church","point":[114.053405,22.573991],"kind":"cathedral"}
+  ],
+  "phuket": [
+    {"name":"Phuket Thai Hua Museum","point":[98.38694,7.88556],"kind":"museum"},
+    {"name":"Phuket Rajabhat University","point":[98.386,7.912],"kind":"university"},
+    {"name":"Saphan Hin Park","point":[98.40015,7.8649],"kind":"park"},
+    {"name":"Khao Rang Viewpoint","point":[98.380063,7.89236],"kind":"viewpoint"}
+  ],
+  "antalya": [
+    {"name":"Yivli Minaret Mosque","point":[30.704444,36.886389],"kind":"mosque"},
+    {"name":"Antalya Museum","point":[30.6797,36.8856],"kind":"museum"},
+    {"name":"Hadrian’s Gate","point":[30.70851,36.88523],"kind":"monument"},
+    {"name":"Hıdırlık Tower","point":[30.703611,36.881389],"kind":"tower"}
+  ],
+  "palmademallorca": [
+    {"name":"La Seu","point":[2.648136,39.567378],"kind":"cathedral"},
+    {"name":"Bellver Castle","point":[2.619338,39.56375],"kind":"castle"},
+    {"name":"Palace of Marivent","point":[2.6115,39.5502],"kind":"castle"},
+    {"name":"Es Baluard","point":[2.641667,39.570833],"kind":"museum"}
+  ],
+  "sapporo": [
+    {"name":"Sapporo Clock Tower","point":[141.353681,43.062602],"kind":"tower"},
+    {"name":"Sapporo Maruyama Zoo","point":[141.307405,43.051438],"kind":"zoo"},
+    {"name":"Sapporo Beer Museum","point":[141.368889,43.071524],"kind":"museum"},
+    {"name":"Hokkaido University Botanic Garden","point":[141.342472,43.063667],"kind":"garden"}
+  ],
+  "seville": [
+    {"name":"Catedral de Sevilla","point":[-5.993056,37.385894],"kind":"cathedral"},
+    {"name":"Metropol Parasol","point":[-5.991881,37.393253],"kind":"monument"},
+    {"name":"Castle of San Jorge","point":[-6.0033,37.3858],"kind":"castle"},
+    {"name":"Alamillo Park","point":[-5.9972,37.4173],"kind":"park"}
+  ],
+  "hochiminhcity": [
+    {"name":"Independence Palace","point":[106.695278,10.776944],"kind":"castle"},
+    {"name":"Jade Emperor Pagoda","point":[106.697889,10.791711],"kind":"temple"},
+    {"name":"Bitexco Financial Tower","point":[106.704444,10.771667],"kind":"tower"},
+    {"name":"Vietnam People's Air Force Museum, Ho Chi Minh City","point":[106.661111,10.805],"kind":"museum"}
+  ],
+  "nice": [
+    {"name":"Nice Cathedral","point":[7.275833,43.697222],"kind":"cathedral"},
+    {"name":"Russian Orthodox Cathedral, Nice","point":[7.253889,43.703889],"kind":"cathedral"},
+    {"name":"Fort du mont Alban","point":[7.300175,43.701297],"kind":"castle"},
+    {"name":"Sainte Jeanne d'Arc Church, Nice","point":[7.2626,43.713411],"kind":"cathedral"}
+  ],
+  "mexicocity": [
+    {"name":"Palacio de Bellas Artes","point":[-99.1414,19.4353],"kind":"theatre"},
+    {"name":"Chapultepec Castle","point":[-99.181667,19.420556],"kind":"castle"},
+    {"name":"La Merced Market","point":[-99.124058,19.425922],"kind":"market"},
+    {"name":"Monumento a la Raza (Mexico City)","point":[-99.1425,19.464444],"kind":"monument"}
+  ],
+  "zurich": [
+    {"name":"Swiss National Museum","point":[8.539722,47.379167],"kind":"museum"},
+    {"name":"Chinese Garden, Zurich","point":[8.551944,47.355],"kind":"garden"},
+    {"name":"Zurich Opera House","point":[8.546944,47.365],"kind":"theatre"},
+    {"name":"Old Botanical Garden, Zurich","point":[8.533611,47.371111],"kind":"garden"}
+  ],
+  "busan": [
+    {"name":"Gwangalli Beach","point":[129.120556,35.154167],"kind":"beach"},
+    {"name":"Busan Tower","point":[129.032294,35.101219],"kind":"tower"},
+    {"name":"Busan Citizens Park","point":[129.056667,35.166667],"kind":"park"},
+    {"name":"National Memorial Museum of Forced Mobilization under Japanese Occupation","point":[129.092333,35.124972],"kind":"museum"}
+  ],
+  "oslo": [
+    {"name":"Oslo Opera House","point":[10.753611,59.906944],"kind":"theatre"},
+    {"name":"Vigeland Sculpture Park","point":[10.701389,59.926667],"kind":"park"},
+    {"name":"University Botanical Garden (Oslo)","point":[10.770556,59.918056],"kind":"garden"},
+    {"name":"National Museum of Norway","point":[10.7292,59.9117],"kind":"museum"}
+  ],
+  "vancouver": [
+    {"name":"Vancouver Aquarium","point":[-123.131053,49.300586],"kind":"aquarium"},
+    {"name":"Granville Island Public Market","point":[-123.134167,49.270833],"kind":"market"},
+    {"name":"Vancouver Art Gallery","point":[-123.120464,49.282875],"kind":"museum"},
+    {"name":"VanDusen Botanical Garden","point":[-123.132222,49.239722],"kind":"garden"}
+  ],
+  "brussels": [
+    {"name":"Royal Palace of Brussels","point":[4.362222,50.841667],"kind":"castle"},
+    {"name":"Horta Museum","point":[4.354722,50.824167],"kind":"museum"},
+    {"name":"Cinquantenaire","point":[4.392778,50.840556],"kind":"park"},
+    {"name":"Manneken Pis","point":[4.349993,50.844986],"kind":"fountain"}
+  ],
+  "budapest": [
+    {"name":"Széchenyi Chain Bridge","point":[19.043611,47.498889],"kind":"bridge"},
+    {"name":"Hungarian National Museum","point":[19.062778,47.491111],"kind":"museum"},
+    {"name":"Széchenyi thermal bath","point":[19.081944,47.518611],"kind":"monument"},
+    {"name":"Hungarian Parliament Building","point":[19.045556,47.506944],"kind":"monument"}
+  ],
+  "macau": [
+    {"name":"Na Tcha Temple","point":[113.540556,22.197778],"kind":"temple"},
+    {"name":"Macau Tower","point":[113.536667,22.179722],"kind":"tower"},
+    {"name":"Guia Fortress","point":[113.55,22.1965],"kind":"castle"},
+    {"name":"Red Market (building)","point":[113.5448,22.2054],"kind":"market"}
+  ],
+  "valencia": [
+    {"name":"Valencia Cathedral","point":[-0.375,39.475833],"kind":"cathedral"},
+    {"name":"Assut de l'Or Bridge","point":[-0.349639,39.454806],"kind":"bridge"},
+    {"name":"Botanical Garden of Valencia","point":[-0.386689,39.477033],"kind":"garden"},
+    {"name":"Luis Puig Palace","point":[-0.427333,39.500639],"kind":"castle"}
+  ],
+  "helsinki": [
+    {"name":"Helsinki Cathedral","point":[24.952222,60.170278],"kind":"cathedral"},
+    {"name":"National Museum of Finland","point":[24.9294,60.1749],"kind":"museum"},
+    {"name":"Suomenlinna","point":[24.984444,60.143611],"kind":"castle"},
+    {"name":"Sibelius Monument","point":[24.91343,60.18205],"kind":"monument"}
+  ],
+  "fukuoka": [
+    {"name":"Fukuoka Castle","point":[130.383056,33.585],"kind":"castle"},
+    {"name":"Hakata Port Tower","point":[130.39775,33.604333],"kind":"tower"},
+    {"name":"Fukuoka Tower","point":[130.351472,33.59325],"kind":"tower"},
+    {"name":"Fukuoka Municipal Zoo and Botanical Garden","point":[130.390424,33.572261],"kind":"zoo"}
+  ],
+  "honolulu": [
+    {"name":"ʻIolani Palace","point":[-157.858889,21.306667],"kind":"castle"},
+    {"name":"Honolulu Zoo","point":[-157.8192,21.2709],"kind":"zoo"},
+    {"name":"Ala Moana Beach Park","point":[-157.84826,21.28873],"kind":"park"},
+    {"name":"National Memorial Cemetery of the Pacific","point":[-157.846389,21.312778],"kind":"monument"}
+  ],
+  "abudhabi": [
+    {"name":"Umm Al Emarat Park","point":[54.3812,24.452],"kind":"park"},
+    {"name":"Emirates Palace Mandarin Oriental, Abu Dhabi","point":[54.3167,24.4619],"kind":"castle"},
+    {"name":"Abu Dhabi Vegetable Market","point":[54.379174,24.517281],"kind":"market"},
+    {"name":"Qasr Al Hosn","point":[54.354819,24.482389],"kind":"castle"}
+  ],
+  "stockholm": [
+    {"name":"Stockholm Palace","point":[18.071667,59.326944],"kind":"castle"},
+    {"name":"Stockholm Public Library","point":[18.0543,59.34338],"kind":"library"},
+    {"name":"Vasa Museum","point":[18.09139,59.32794],"kind":"museum"},
+    {"name":"Stockholm City Hall","point":[18.055,59.3275],"kind":"monument"}
+  ],
+  "porto": [
+    {"name":"Dom Luís I Bridge","point":[-8.609336,41.139863],"kind":"bridge"},
+    {"name":"Casa da Música","point":[-8.630833,41.158611],"kind":"theatre"},
+    {"name":"Soares dos Reis National Museum","point":[-8.6217,41.1478],"kind":"museum"},
+    {"name":"Lusíada University of Porto","point":[-8.5825,41.175833],"kind":"university"}
+  ],
+  "rhodes": [
+    {"name":"Archaeological Museum of Rhodes","point":[28.2271,36.4448],"kind":"museum"},
+    {"name":"Aquarium of Rhodes","point":[28.2207,36.4571],"kind":"aquarium"},
+    {"name":"Acropolis of Rhodes","point":[28.2109,36.4402],"kind":"monument"},
+    {"name":"St. Francis of Assisi Cathedral, Rhodes","point":[28.225,36.4393],"kind":"cathedral"}
+  ],
+  "riodejaneiro": [
+    {"name":"Christ the Redeemer (statue)","point":[-43.210556,-22.951944],"kind":"monument"},
+    {"name":"Sugarloaf Mountain","point":[-43.1567,-22.9494],"kind":"viewpoint"},
+    {"name":"Flamengo Park","point":[-43.17,-22.921],"kind":"park"},
+    {"name":"Maracanã Stadium","point":[-43.2303,-22.9122],"kind":"stadium"}
+  ],
+  "verona": [
+    {"name":"Verona Arena","point":[10.994444,45.438889],"kind":"theatre"},
+    {"name":"Basilica of San Zeno, Verona","point":[10.979167,45.4425],"kind":"cathedral"},
+    {"name":"Roman theatre, Verona","point":[11.001639,45.447417],"kind":"theatre"},
+    {"name":"Verona Porta Vescovo railway station","point":[11.02,45.435833],"kind":"station"}
+  ],
+  "hanoi": [
+    {"name":"Ho Chi Minh Mausoleum","point":[105.834722,21.036667],"kind":"monument"},
+    {"name":"Ngọc Sơn Temple","point":[105.852,21.0307],"kind":"temple"},
+    {"name":"Long Biên Bridge","point":[105.858889,21.043333],"kind":"bridge"},
+    {"name":"Temple of Literature, Hanoi","point":[105.835556,21.028611],"kind":"temple"}
+  ],
+  "doha": [
+    {"name":"Museum of Islamic Art, Doha","point":[51.539265,25.295019],"kind":"museum"},
+    {"name":"Doha Tower","point":[51.528314,25.317528],"kind":"tower"},
+    {"name":"Al Bidda Park","point":[51.5174,25.3008],"kind":"park"},
+    {"name":"Jassim bin Hamad Stadium","point":[51.484251,25.267358],"kind":"stadium"}
+  ],
+  "delhi": [
+    {"name":"India Gate","point":[77.229306,28.612864],"kind":"monument"},
+    {"name":"Red Fort","point":[77.240833,28.655833],"kind":"castle"},
+    {"name":"Laxminarayan Temple","point":[77.1989,28.6327],"kind":"temple"},
+    {"name":"Humayun's Tomb","point":[77.250694,28.593278],"kind":"monument"}
+  ],
+  "bologna": [
+    {"name":"Piazza Maggiore","point":[11.342731,44.493825],"kind":"monument"},
+    {"name":"Park of Montagnola, Bologna","point":[11.3464,44.5026],"kind":"park"},
+    {"name":"Museum of the Risorgimento, Bologna","point":[11.3574,44.4882],"kind":"museum"},
+    {"name":"Bologna Centrale","point":[11.341667,44.505833],"kind":"station"}
+  ],
+  "riyadh": [
+    {"name":"Al Faisaliah Tower","point":[46.685278,24.690278],"kind":"tower"},
+    {"name":"National Museum of Saudi Arabia","point":[46.710833,24.647222],"kind":"museum"},
+    {"name":"Kingdom Centre","point":[46.6744,24.7113],"kind":"tower"},
+    {"name":"King Abdullah Park","point":[46.736944,24.666389],"kind":"park"}
+  ],
+  "montreal": [
+    {"name":"Notre-Dame Basilica (Montreal)","point":[-73.556111,45.504444],"kind":"cathedral"},
+    {"name":"Mount Royal","point":[-73.588889,45.506389],"kind":"viewpoint"},
+    {"name":"Saint Joseph's Oratory","point":[-73.616667,45.491667],"kind":"cathedral"},
+    {"name":"Atwater Market","point":[-73.57663,45.479452],"kind":"market"}
+  ],
+  "warsaw": [
+    {"name":"Palace of Culture and Science","point":[21.006389,52.231667],"kind":"tower"},
+    {"name":"Royal Castle, Warsaw","point":[21.0142,52.2478],"kind":"castle"},
+    {"name":"Warsaw Uprising Museum","point":[20.980833,52.232222],"kind":"museum"},
+    {"name":"Łazienki Park","point":[21.032778,52.212778],"kind":"park"}
+  ],
+  "cancun": [
+    {"name":"Parque de las Palapas","point":[-86.8275,21.16111],"kind":"park"},
+    {"name":"Playa Tortugas","point":[-86.76884,21.13973],"kind":"beach"},
+    {"name":"Playa Las Perlas","point":[-86.796572,21.154663],"kind":"beach"},
+    {"name":"Mayan Museum of Cancún","point":[-86.777222,21.073889],"kind":"museum"}
+  ],
+  "buenosaires": [
+    {"name":"Teatro Colón","point":[-58.383083,-34.601083],"kind":"theatre"},
+    {"name":"La Recoleta Cemetery","point":[-58.393056,-34.588056],"kind":"monument"},
+    {"name":"Casa Rosada","point":[-58.370278,-34.608056],"kind":"castle"},
+    {"name":"St. George Antiochian Orthodox Cathedral, Buenos Aires","point":[-58.4286,-34.5974],"kind":"cathedral"}
+  ],
+  "johorbahru": [
+    {"name":"Johor Bahru Old Chinese Temple","point":[103.763056,1.460556],"kind":"temple"},
+    {"name":"Johor Zoo","point":[103.75225,1.4575],"kind":"zoo"},
+    {"name":"Independence Park (Johor Bahru)","point":[103.7359,1.4798],"kind":"park"},
+    {"name":"Arulmigu Sri Rajakaliamman Glass Temple","point":[103.759722,1.468611],"kind":"temple"}
+  ],
+  "heraklion": [
+    {"name":"Heraklion Archaeological Museum","point":[25.1375,35.3392],"kind":"museum"},
+    {"name":"Knossos","point":[25.163056,35.298056],"kind":"castle"},
+    {"name":"Natural History Museum of Crete","point":[25.1266,35.3419],"kind":"museum"},
+    {"name":"Pankritio Stadium","point":[25.106111,35.336667],"kind":"stadium"}
+  ],
+  "bogota": [
+    {"name":"National Museum of Colombia","point":[-74.069008,4.615533],"kind":"museum"},
+    {"name":"Simón Bolívar Park","point":[-74.093889,4.658056],"kind":"park"},
+    {"name":"Primatial Cathedral of Bogotá","point":[-74.07524,4.59796],"kind":"cathedral"},
+    {"name":"Monserrate","point":[-74.056389,4.605833],"kind":"viewpoint"}
+  ],
+  "lima": [
+    {"name":"Metropolitan Cathedral of Lima","point":[-77.029722,-12.046944],"kind":"cathedral"},
+    {"name":"Museo Larco","point":[-77.070862,-12.072496],"kind":"museum"},
+    {"name":"National Museum of Peruvian Culture","point":[-77.043,-12.0479],"kind":"museum"},
+    {"name":"Medicinal Botanical Garden of Lima","point":[-77.041389,-12.073611],"kind":"garden"}
+  ],
+  "edinburgh": [
+    {"name":"Edinburgh Castle","point":[-3.200833,55.948611],"kind":"castle"},
+    {"name":"Royal Botanic Garden Edinburgh","point":[-3.21,55.965],"kind":"garden"},
+    {"name":"Calton Hill","point":[-3.182222,55.955278],"kind":"viewpoint"},
+    {"name":"Scottish National Gallery of Modern Art","point":[-3.227564,55.950858],"kind":"museum"}
+  ],
+  "nhatrang": [
+    {"name":"Po Nagar","point":[109.195556,12.265278],"kind":"temple"},
+    {"name":"Trần Phú Beach","point":[109.1968,12.2502],"kind":"beach"},
+    {"name":"Long Sơn Temple","point":[109.180765,12.251601],"kind":"temple"},
+    {"name":"Christ the King Cathedral, Nha Trang","point":[109.1881,12.2468],"kind":"cathedral"}
+  ],
+  "medina": [
+    {"name":"Prophet's Mosque","point":[39.610833,24.468333],"kind":"mosque"},
+    {"name":"Quba Mosque","point":[39.617222,24.439167],"kind":"mosque"},
+    {"name":"Masjid al-Qiblatayn","point":[39.578908,24.484086],"kind":"mosque"},
+    {"name":"Hejaz Railway Museum","point":[39.600192,24.461669],"kind":"museum"}
+  ],
+  "santiago": [
+    {"name":"La Moneda Palace","point":[-70.65387,-33.443018],"kind":"castle"},
+    {"name":"Santiago Metropolitan Park","point":[-70.6325,-33.423611],"kind":"park"},
+    {"name":"Museum of Memory and Human Rights","point":[-70.679375,-33.439839],"kind":"museum"},
+    {"name":"La Vega Central Market","point":[-70.6497,-33.4302],"kind":"market"}
+  ],
+  "thessaloniki": [
+    {"name":"Lefkós Pýrgos (White Tower)","point":[22.9483,40.6264],"kind":"tower"},
+    {"name":"Hagios Demetrios","point":[22.947778,40.638889],"kind":"cathedral"},
+    {"name":"Municipal Art Gallery (Thessaloniki)","point":[22.9544,40.599],"kind":"museum"},
+    {"name":"Lembet Mosque","point":[22.936111,40.660833],"kind":"mosque"}
+  ],
+  "jakarta": [
+    {"name":"National Monument (Indonesia)","point":[106.827139,-6.175389],"kind":"monument"},
+    {"name":"Jakarta History Museum","point":[106.813056,-6.135],"kind":"museum"},
+    {"name":"Suropati Park","point":[106.8326,-6.1993],"kind":"park"},
+    {"name":"Gelora Bung Karno Stadium","point":[106.802511,-6.218578],"kind":"stadium"}
+  ],
+  "mecca": [
+    {"name":"Masjid al-Haram","point":[39.826111,21.4225],"kind":"mosque"},
+    {"name":"Bay'ah Mosque","point":[39.8675,21.424722],"kind":"mosque"},
+    {"name":"Mosque of the Jinn","point":[39.828944,21.433389],"kind":"mosque"},
+    {"name":"Jabal al-Nour","point":[39.861389,21.458056],"kind":"viewpoint"}
+  ],
+  "krakow": [
+    {"name":"Wawel Castle","point":[19.934722,50.053889],"kind":"castle"},
+    {"name":"Kościuszko Mound","point":[19.8895,50.052833],"kind":"monument"},
+    {"name":"Planty Park (Kraków)","point":[19.94,50.065556],"kind":"park"},
+    {"name":"National Museum in Kraków","point":[19.9239,50.0603],"kind":"museum"}
+  ],
+  "puntacana": [
+    {"name":"Playa Bávaro","point":[-68.396812,18.666075],"kind":"beach"},
+    {"name":"Arena Gorda","point":[-68.468785,18.734995],"kind":"beach"},
+    {"name":"Cocotal Golf & Country Club","point":[-68.426,18.669],"kind":"park"},
+    {"name":"Playa Los Corales","point":[-68.41276,18.682896],"kind":"beach"}
+  ],
+  "tbilisi": [
+    {"name":"Bridge of Peace","point":[44.8082,41.6929],"kind":"bridge"},
+    {"name":"Mtatsminda Park","point":[44.7802,41.6933],"kind":"park"},
+    {"name":"Georgian National Opera Theater","point":[44.796167,41.701306],"kind":"theatre"},
+    {"name":"Cathedral of Panagia Portaitissa of Iberia","point":[44.841037,41.714061],"kind":"cathedral"}
+  ],
+  "marrakech": [
+    {"name":"Majorelle Garden","point":[-8.003056,31.642778],"kind":"garden"},
+    {"name":"Kutubiyya Mosque","point":[-7.993541,31.624124],"kind":"mosque"},
+    {"name":"Bahia Palace","point":[-7.982231,31.621592],"kind":"castle"},
+    {"name":"Menara Gardens","point":[-8.021667,31.613333],"kind":"garden"}
+  ],
+  "denpasar": [
+    {"name":"Bali Museum","point":[115.218528,-8.6575],"kind":"museum"},
+    {"name":"Le Mayeur Museum","point":[115.263727,-8.67501],"kind":"museum"},
+    {"name":"Bajra Sandhi Monument","point":[115.233889,-8.671667],"kind":"monument"},
+    {"name":"Kompyang Sujana Stadium","point":[115.1944,-8.6526],"kind":"stadium"}
+  ],
+  "cairo": [
+    {"name":"Cairo Tower","point":[31.224444,30.045833],"kind":"tower"},
+    {"name":"Al-Azhar Mosque","point":[31.262683,30.045709],"kind":"mosque"},
+    {"name":"Cairo Citadel","point":[31.261389,30.029444],"kind":"castle"},
+    {"name":"Manial Palace and Museum","point":[31.2298,30.0274],"kind":"museum"}
+  ],
+  "zhuhai": [
+    {"name":"Zhuhai Fisher Girl","point":[113.583222,22.265389],"kind":"monument"},
+    {"name":"New Yuan Ming Palace","point":[113.53342,22.245049],"kind":"park"},
+    {"name":"Zhuhai Grand Theater","point":[113.584,22.286],"kind":"theatre"},
+    {"name":"Zhuhai Stadium","point":[113.536111,22.273333],"kind":"stadium"}
+  ],
+  "vilnius": [
+    {"name":"Vilnius Cathedral","point":[25.287778,54.685833],"kind":"cathedral"},
+    {"name":"Museum of Occupations and Freedom Fights","point":[25.271111,54.688056],"kind":"museum"},
+    {"name":"Gate of Dawn","point":[25.28954,54.67432],"kind":"monument"},
+    {"name":"Rasos Cemetery","point":[25.304444,54.668333],"kind":"monument"}
+  ],
+  "mugla": [
+    {"name":"Kurşunlu Camii","point":[28.364614,37.216755],"kind":"mosque"},
+    {"name":"Saat Kulesi","point":[28.359561,37.209461],"kind":"tower"},
+    {"name":"Mobolla","point":[28.381291,37.224849],"kind":"monument"},
+    {"name":"Muğla Museum","point":[28.368056,37.217222],"kind":"museum"}
+  ]
+}

@@ -2,17 +2,27 @@ import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 import {createCanvas,GlobalFonts} from '@napi-rs/canvas'
 import {cities,home,styles,texture,draw,frame,prepare,contains} from '../poster.mjs'
+import {landmarks} from '../landmarks.mjs'
+import destinations from '../destinations.json' with {type:'json'}
 
 GlobalFonts.registerFromPath('fonts/CaveatBrush-Regular.ttf','Brush')
 GlobalFonts.registerFromPath('fonts/Kalam-Bold.ttf','Kalam')
 const canvas=createCanvas(200,250)
 const tiles=Object.keys(styles).map(style=>texture(createCanvas,style))
+assert.equal(new Set(destinations.map(d=>d.id)).size,100)
+let districts=0, estimated=0
 for(const city in cities){
   const read=s=>JSON.parse(readFileSync(`data/${city}${s}.json`))
-  const map=prepare(read(''),read('-layers'))
+  const data=read('')
+  const map=prepare(data,read('-layers'))
+  assert(map.areas.length>=2,`${city}: no selectable neighborhoods`)
+  assert(landmarks[city].length>=2&&landmarks[city].every(p=>typeof p.draw==='function'),`${city}: missing artwork`)
+  districts+=map.areas.length
+  if(data.approximate)estimated++
   const center=home(city)
   for(const area of map.areas){
     assert(area.anchors.every(p=>contains(area,p)),`${city}: misplaced ${area.name}`)
+    assert(Number.isInteger(area.color)&&area.color>=0&&area.color<6&&area.name.trim(),`${city}: invalid neighborhood`)
   }
   const moving={city,center,zoom:2}
   const start=frame(moving)
@@ -39,5 +49,5 @@ for(const city in cities){
     images.add(pixels.reduce((sum,n)=>sum+n,0))
   }
   assert.equal(images.size,2)
-  console.log(city,map.areas.length,'areas, two distinct prints')
 }
+console.log(`${Object.keys(cities).length} cities · ${districts} districts · ${estimated} cities using estimates · both styles passed`)

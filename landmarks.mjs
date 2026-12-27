@@ -3,6 +3,8 @@ import iberia from './iberia.mjs'
 import canals from './canals.mjs'
 import metro from './metro.mjs'
 import leman from './leman.mjs'
+import worldArt from './world-art.mjs'
+import sights from './sights.json' with {type:'json'}
 
 // Original landmark doodles, drawn centred on 0,0 inside [-50,50], y pointing down.
 // draw(ctx) needs only standard 2D path calls and leaves lineJoin, lineCap, lineWidth
@@ -377,6 +379,10 @@ export const landmarks = {
 };
 
 const paints = {doodle,INK,CREAM,STONE,RED,YELLOW,BLUE,SKY,TEAL,MINT,GREEN,PINK,BROWN}
+const symbols=worldArt(paints)
+for(const [id,places] of Object.entries(sights)){
+  landmarks[id]=places.map(({point,kind,name})=>({point,name,draw:symbols[kind],scale:.84}))
+}
 for(const collection of [iberia,canals,metro,leman]){
   for(const [city,icons] of Object.entries(collection(paints))){
     landmarks[city].push(...icons.map(icon=>({...icon,scale:.76})))

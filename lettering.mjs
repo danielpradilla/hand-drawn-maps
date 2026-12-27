@@ -19,9 +19,23 @@ const letters = {
   V:[72,'M0 3 L21 0 32 72 53 -2 72 2 Q60 44 41 100 L20 101 Z'],
   W:[99,'M0 1 L21 0 26 63 44 15 59 14 69 63 80 0 99 2 Q93 44 77 100 L59 98 50 49 32 100 13 101 Z'],
   Y:[71,'M0 5 L20 -1 36 39 53 -2 71 4 45 58 44 99 23 101 25 58 Z'],
+  F:[57,'M1 100 L4 1 57 0 55 18 24 20 22 42 48 41 47 59 21 60 20 99 Z'],
+  H:[70,'M0 99 L4 1 24 0 22 40 48 38 50 0 70 2 65 100 46 99 47 58 21 60 20 100 Z'],
+  J:[54,'M0 78 C26 93 33 78 33 48 L34 0 54 1 51 59 C50 95 33 110 0 98 Z'],
+  U:[70,'M3 0 L23 2 21 66 C19 92 46 91 47 64 L50 0 70 1 66 66 C64 112 -1 116 1 67 Z'],
+  X:[71,'M1 5 L20 0 36 33 53 -1 71 4 46 49 69 96 50 101 34 66 16 101 -1 95 24 49 Z'],
+  Z:[66,'M3 2 L65 0 64 16 24 81 62 80 61 99 0 100 1 83 40 19 2 21 Z'],
+  '.':[18,'O9 92 9'],
+  ',':[19,'M0 83 L19 82 Q18 106 5 113 L0 109 7 98 0 98 Z'],
+  '-':[34,'M0 46 L34 43 33 58 0 60 Z'],
   ' ':[24,'']
 }
 letters.È=[57,letters.E[1]+' M9 -19 L23 -25 42 -7 28 -5 Z']
+letters.Ã=[73,letters.A[1]+' M14 -10 C25 -37 46 -6 56 -24 L63 -17 C51 9 33 -20 21 -5 Z']
+letters.Ğ=[73,letters.G[1]+' M19 -23 Q38 -9 55 -24 L58 -17 Q39 4 16 -15 Z']
+for(const [ch,base] of [['Ú','U'],['Á','A'],['Ó','O']]){
+  letters[ch]=[letters[base][0],letters[base][1]+' M30 -8 L47 -25 60 -19 40 -5 Z']
+}
 
 export function makeTitle(parse,trace,ink){
   const glyphs=Object.fromEntries(Object.entries(letters).map(([key,[width,path]])=>[key,{width,steps:path&&parse(path)}]))
@@ -29,7 +43,7 @@ export function makeTitle(parse,trace,ink){
     const word=[...name.toUpperCase()].map(ch=>glyphs[ch])
     const width=word.reduce((total,g)=>total+g.width+12,-12)
     const scale=Math.min(1.16,740/width)
-    ctx.save();ctx.translate(500,1065);ctx.scale(scale,1)
+    ctx.save();ctx.translate(500,1067);ctx.scale(scale,Math.min(1,scale*1.35))
     let x=-width/2
     for(const [i,{width:w,steps}] of word.entries()){
       const mid=x+w/2, t=mid/width
