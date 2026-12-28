@@ -65,6 +65,9 @@ for(const city in cities){
     assert.deepEqual(ctx.getImageData(35,70,95,60).data,before)
     assert.deepEqual(ctx.getImageData(0,200,200,50).data,title)
     assert(!scroll(200,0))
+    assert(scroll(0,0,2))
+    assert(!scroll(0,0,.5))
+    assert.deepEqual(ctx.getImageData(0,200,200,50).data,title)
   }
 }
 console.log(`${Object.keys(cities).length} cities · ${districts} districts · ${estimated} cities using estimates · both styles passed`)

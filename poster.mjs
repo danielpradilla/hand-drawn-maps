@@ -368,23 +368,29 @@ export function draw(canvas,map,d,tile,buffer) {
   }
   artwork(layer,map,d,grain,pad)
   layer.restore()
-  function crop(dx,dy){
-    if(buffer)c.drawImage(buffer,(pad-dx)*scale,(pad-dy)*scale,920*scale,940*scale,40,40,920,940)
+  function crop(dx,dy,factor=1){
+    const x=pad+460-(460+dx)/factor,y=pad+470-(470+dy)/factor
+    const w=920/factor,h=940/factor
+    if(buffer){
+      if(x<0||y<0||x+w>920+2*pad||y+h>940+2*pad)return false
+      c.drawImage(buffer,x*scale,y*scale,w*scale,h*scale,40,40,920,940)
+    }
     if(d.compass)compass(c)
     c.strokeStyle=ink;c.lineWidth=pencil?2.5:4;c.strokeRect(40,40,920,940)
     c.lineWidth=1.6;c.beginPath();c.moveTo(37,44)
     c.quadraticCurveTo(295,36,963,39);c.quadraticCurveTo(956,660,961,983)
     c.quadraticCurveTo(673,976,38,982);c.quadraticCurveTo(44,534,39,37);c.stroke()
+    return true
   }
   crop(0,0)
   drawTitle(c,name,pencil)
   c.fillStyle=ink;c.font='37px Kalam';c.fillText(d.caption.trim()||d.area||country,500,1181,892)
   c.font='16px Brush';c.fillText(map.credits,500,1225,920)
   c.restore()
-  if(buffer)return (dx,dy)=>{
-    if(Math.max(Math.abs(dx),Math.abs(dy))>pad)return false
+  if(buffer)return (dx,dy,factor)=>{
     c.save();c.scale(scale,scale);c.lineCap='round';c.lineJoin='round';c.textAlign='center'
-    crop(dx,dy);c.restore()
-    return true
+    const drawn=crop(dx,dy,factor)
+    c.restore()
+    return drawn
   }
 }

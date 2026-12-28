@@ -11,6 +11,7 @@
 <div><h1>Paper Atlas</h1><span>Free illustrated maps</span></div>
 <button id="find" aria-controls="place" aria-expanded="false">Find a place</button></header>
 <main>
+<div class="navigation">
 <section class="panel" id="place" aria-label="Place">
 <form id="search"><input aria-label="City or address" id="query" type="search" placeholder="City or address" required maxlength="160"><button aria-label="Search"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg></button></form>
 <div id="results"></div><small id="notice" role="status"></small>
@@ -18,14 +19,16 @@
 <small id="geography"></small>
 <button id="surprise">Random city</button>
 </section>
-<section class="studio" aria-label="Poster preview">
-<canvas id="poster" width="1600" height="2000" tabindex="0" aria-label="Map preview. Drag or use arrow keys to pan and plus or minus to zoom."></canvas>
-</section>
-<div class="tools">
+<div class="tools" role="group" aria-label="Map controls">
 <small id="detailStatus" role="status"></small>
 <div class="views" role="group" aria-label="Map framing"><button id="overview">City</button><button id="district">Neighborhood</button><button id="street">Street</button></div>
 <div class="zoom"><button id="minus" aria-label="Zoom out">−</button><input id="zoom" type="range" min="0" max="100" value="10" aria-label="Zoom"><button id="plus" aria-label="Zoom in">+</button><button id="reset">Reset view</button></div>
+<small class="gesture">Scroll or pinch to zoom. Drag to move.</small>
 </div>
+</div>
+<section class="studio" aria-label="Poster preview">
+<canvas id="poster" width="1600" height="2000" tabindex="0" aria-label="Map preview. Drag or use arrow keys to pan. Scroll, pinch, double-click or use plus and minus to zoom."></canvas>
+</section>
 <div class="tabs"><button aria-controls="stylePanel" aria-expanded="false">Style</button><button aria-controls="detailsPanel" aria-expanded="false">Details</button></div>
 <div class="look">
 <section class="panel" id="stylePanel" aria-label="Style">

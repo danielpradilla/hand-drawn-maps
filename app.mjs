@@ -9,6 +9,7 @@ const textures={}, thumbs={}, cache=new Map()
 const viewButtons=document.querySelectorAll('.views button')
 const tabs=document.querySelectorAll('[aria-controls]')
 const still=create(poster.width*1.25,poster.width*1.27)
+const pointers=new Map()
 const tile=style=>textures[style]??=texture(create,style)
 const fonts=Promise.all(['Brush','Kalam'].map(f=>document.fonts.load(`32px ${f}`)))
 let map,revision=0,searchId=0,pending=false,drag,loading=false,saving=false,fetching=false
@@ -34,13 +35,13 @@ function refresh(){
 function paint(){
   stale=false;clearTimeout(settleTimer)
   crop=draw(poster,map,design,tile(design.style),still)
-  painted=design.center
+  painted={center:design.center,zoom:design.zoom}
 }
 // Moving the last full drawing keeps up with the pointer; a full repaint follows when it rests.
 function slide(){
-  if(!drag||!crop)return false
-  const [x,y]=frame(design).project(painted)
-  if(!crop(x-500,y-510))return false
+  if(!crop)return false
+  const [x,y]=frame(design).project(painted.center)
+  if(!crop(x-500,y-510,design.zoom/painted.zoom))return false
   clearTimeout(settleTimer);settleTimer=setTimeout(redraw,160)
   return true
 }
@@ -115,10 +116,17 @@ function viewChanged(sliding=false){
     fetching=false;ready();redraw()
   },170)
 }
-function zoom(z){
-  design.zoom=Math.max(minZoom,Math.min(maxZoom(),z))
-  $('zoom').value=100*Math.log(design.zoom/minZoom)/Math.log(maxZoom()/minZoom)
-  viewChanged()
+function zoom(z,at,anchor){
+  const next=Math.max(minZoom,Math.min(maxZoom(),z))
+  if(at){
+    const [lon,lat]=anchor||frame(design).point(...at)
+    const [x,y]=frame({...design,zoom:next}).point(...at)
+    const center=[design.center[0]+lon-x,design.center[1]+lat-y]
+    if(inBounds(center))design.center=center
+  }
+  design.zoom=next
+  $('zoom').value=100*Math.log(next/minZoom)/Math.log(maxZoom()/minZoom)
+  viewChanged(!!at)
 }
 function focusArea(index){
   show()
@@ -153,7 +161,7 @@ async function select(id,point=null){
   try{
     const [{map:next,data,layers}]=await Promise.all([load(id),fonts])
     if(rev!==revision)return
-    drag=null;map=next;design.city=id;design.detail=null
+    pointers.clear();drag=null;map=next;design.city=id;design.detail=null
     const options=map.areas.map((a,i)=>new Option(a.approximate?`${a.name} (estimated)`:a.name,i)).sort((a,b)=>a.text.localeCompare(b.text))
     $('area').replaceChildren(new Option('All areas',''),...options)
     design.center=point||home(id);zoom(point?width()*1.5:2);mark(point)
@@ -169,11 +177,11 @@ async function select(id,point=null){
     if(rev===revision){loading=false;$('area').disabled=!map;ready()}
   }
 }
-$('city').onchange=e=>{query.value='';select(e.target.value)}
+$('city').onchange=e=>{query.value='';show();select(e.target.value)}
 $('area').onchange=e=>focusArea(e.target.value)
 $('surprise').onclick=()=>{
   const others=ids.filter(id=>id!==design.city)
-  query.value='';select(others[Math.floor(Math.random()*others.length)])
+  query.value='';show();select(others[Math.floor(Math.random()*others.length)])
 }
 function result(label,choose){
   const button=document.createElement('button');button.textContent=label
@@ -221,42 +229,81 @@ $('minus').onclick=()=>zoom(design.zoom/1.35);$('plus').onclick=()=>zoom(design.
 $('reset').onclick=$('overview').onclick=reset
 $('district').onclick=()=>zoom(Math.min(6,width()*.72))
 $('street').onclick=()=>zoom(width()*1.5)
+function inBounds([x,y]){
+  return map?.areas.some(a=>a.left<=x&&x<=a.right&&a.bottom<=y&&y<=a.top)
+}
 function pan(p){
-  const [x,y]=p
-  if(!map?.areas.some(a=>a.left<=x&&x<=a.right&&a.bottom<=y&&y<=a.top))return
+  if(!inBounds(p))return
   design.center=p
   const named=design.area
   if(named)clearArea()
   viewChanged(drag&&!named)
 }
+function position(e){
+  const r=poster.getBoundingClientRect(),s=1000/r.width
+  return [(e.clientX-r.left)*s,(e.clientY-r.top)*s]
+}
+const onMap=([x,y])=>x>=40&&x<=960&&y>=40&&y<=980
+poster.addEventListener('wheel',e=>{
+  const at=position(e)
+  if(!map||!onMap(at)||!e.deltaY||drag)return
+  e.preventDefault()
+  const pixels=e.deltaY*(e.deltaMode===1?16:e.deltaMode===2?400:1)
+  zoom(design.zoom*Math.exp(Math.max(-.55,Math.min(.55,-pixels*(e.ctrlKey?.01:.0025)))),at)
+},{passive:false})
+poster.ondblclick=e=>{
+  const at=position(e)
+  if(map&&onMap(at))zoom(design.zoom*(e.shiftKey?.5:2),at)
+}
+function pair(){
+  const [[x,y],[u,v]]=pointers.values()
+  return {mid:[(x+u)/2,(y+v)/2],distance:Math.max(1,Math.hypot(u-x,v-y))}
+}
+function startDrag(start,moved){
+  drag={start,moved,point:frame(design).point}
+}
 poster.onpointerdown=e=>{
   show()
-  if(!map||drag||e.button!==0)return
+  if(!map||e.button!==0||pointers.size>=2)return
+  const at=position(e)
+  if(!onMap(at))return
   poster.setPointerCapture(e.pointerId)
-  drag={id:e.pointerId,x:e.clientX,y:e.clientY,scale:1000/poster.getBoundingClientRect().width,point:frame(design).point,moved:false}
+  pointers.set(e.pointerId,at)
+  if(pointers.size===1)startDrag(at,false)
+  else{
+    const {mid,distance}=pair()
+    drag={moved:true,anchor:frame(design).point(...mid),distance,zoom:design.zoom}
+  }
 }
 poster.onpointermove=e=>{
-  if(drag?.id!==e.pointerId)return
-  const dx=e.clientX-drag.x,dy=e.clientY-drag.y
-  if(!drag.moved&&dx*dx+dy*dy<=16)return
-  drag.moved=true
-  pan(drag.point(500-dx*drag.scale,510-dy*drag.scale))
-}
-poster.onpointerup=e=>{
-  if(drag?.id!==e.pointerId)return
-  if(!drag.moved&&design.marker){
-    const r=poster.getBoundingClientRect(),x=(e.clientX-r.left)*1000/r.width,y=(e.clientY-r.top)*1250/r.height
-    if(x>60&&x<940&&y>60&&y<960)mark(drag.point(x,y))
+  if(!pointers.has(e.pointerId))return
+  const at=position(e)
+  pointers.set(e.pointerId,at)
+  if(pointers.size===2){
+    const {mid,distance}=pair()
+    zoom(drag.zoom*distance/drag.distance,mid,drag.anchor)
+    return
   }
-  const {moved}=drag
-  drag=null
-  if(moved)redraw()
+  const dx=at[0]-drag.start[0],dy=at[1]-drag.start[1]
+  if(!drag.moved&&dx*dx+dy*dy<=36)return
+  drag.moved=true
+  pan(drag.point(500-dx,510-dy))
 }
-poster.onlostpointercapture=e=>{if(drag?.id===e.pointerId){drag=null;redraw()}}
+function endPointer(e){
+  if(!pointers.delete(e.pointerId))return
+  if(pointers.size){startDrag(pointers.values().next().value,true);return}
+  if(e.type==='pointerup'&&!drag.moved&&design.marker){
+    const at=position(e)
+    if(onMap(at))mark(drag.point(...at))
+  }
+  if(drag.moved)redraw()
+  drag=null
+}
+poster.onpointerup=poster.onpointercancel=poster.onlostpointercapture=endPointer
 poster.onkeydown=e=>{
   const move={ArrowLeft:[-50,0],ArrowRight:[50,0],ArrowUp:[0,-50],ArrowDown:[0,50]}[e.key]
   if(move){e.preventDefault();pan(frame(design).point(500+move[0],510+move[1]))}
-  if(e.key==='+'||e.key==='-')zoom(design.zoom*(e.key==='+'?1.35:1/1.35))
+  if(!e.ctrlKey&&!e.metaKey&&['+','=','-'].includes(e.key))zoom(design.zoom*(e.key==='-'?1/1.35:1.35))
 }
 download.onclick=async()=>{
   saving=true;ready();$('message').textContent=''
