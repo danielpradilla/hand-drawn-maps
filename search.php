@@ -26,7 +26,7 @@ fclose($lock);
 
 $ch = curl_init('https://photon.komoot.io/api/?limit=8&q=' . rawurlencode($query));
 curl_setopt_array($ch, [CURLOPT_RETURNTRANSFER => true, CURLOPT_TIMEOUT => 12,
-    CURLOPT_USERAGENT => 'PaperAtlas/1.0 (https://www.danielpradilla.info/hand-drawn-maps/)']);
+    CURLOPT_USERAGENT => 'PaperAtlas/1.0 (https://www.danielpradilla.info/projects/hand-drawn-maps/)']);
 $body = curl_exec($ch);
 if (curl_getinfo($ch, CURLINFO_RESPONSE_CODE) !== 200 || !is_array(json_decode($body, true)['features'] ?? null)) failSearch(502);
 echo $body;
