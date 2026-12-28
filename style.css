@@ -34,7 +34,7 @@ h1{margin:0;font-size:clamp(1.9rem,4vw,3rem);line-height:1.05;font-weight:300}
 
 /* Poster and phone panels */
 .studio{grid-area:poster;container-type:size;display:grid;place-items:center;min-width:0}
-#poster{display:block;width:min(100cqw,80cqh);height:auto;aspect-ratio:4/5;background:var(--yellow);touch-action:none;cursor:grab;transition:opacity .2s}
+#poster{display:block;width:min(100cqw,80cqh);height:auto;aspect-ratio:4/5;background:var(--page);touch-action:none;cursor:grab;transition:opacity .2s}
 #poster:active{cursor:grabbing}
 #poster[aria-busy=true]{opacity:.55;transition-delay:.15s}
 .panel{display:none;position:absolute;z-index:2;left:0;right:0;bottom:var(--bar);max-width:520px;max-height:calc(100svh - 53px - var(--head) - var(--bar));margin:auto;padding:16px;overflow-y:auto;overscroll-behavior:contain;background:var(--page);border-block:1px solid var(--rule)}

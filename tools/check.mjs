@@ -58,6 +58,10 @@ for(const city in cities){
   assert.equal(images.size,2)
   if(city==='geneva'){
     const ctx=canvas.getContext('2d')
+    for(const [paper,rgb] of [[undefined,[255,253,249]],['#fff8e6',[255,248,230]],['#ebebeb',[235,235,235]]]){
+      draw(canvas,map,{city,center,zoom:2,style:'pop',paper},tiles[0])
+      assert.deepEqual([...ctx.getImageData(1,240,1,1).data],[...rgb,255])
+    }
     const scroll=draw(canvas,map,{city,center,zoom:2,style:'pop',compass:true},tiles[0],createCanvas(250,254))
     const strip=()=>ctx.getImageData(15,70,95,60).data
     const before=strip(),title=ctx.getImageData(0,200,200,50).data

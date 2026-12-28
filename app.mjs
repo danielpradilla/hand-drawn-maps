@@ -3,7 +3,8 @@ import {streets} from './vendor/streets.mjs'
 
 const $=id=>document.getElementById(id)
 const poster=$('poster'), download=$('download'), query=$('query'), results=$('results')
-const design={city:'geneva',center:home('geneva'),zoom:2,marker:null,style:'pop'}
+const paperColor=()=>getComputedStyle(document.documentElement).getPropertyValue('--page').trim()
+const design={city:'geneva',center:home('geneva'),zoom:2,marker:null,style:'pop',paper:paperColor()}
 const create=(width,height)=>Object.assign(document.createElement('canvas'),{width,height})
 const textures={}, thumbs={}, cache=new Map()
 const viewButtons=document.querySelectorAll('.views button')
@@ -48,9 +49,14 @@ function slide(){
 function samples(){
   const sample=create(520,650)
   for(const [style,canvas] of Object.entries(thumbs)){
-    draw(sample,map,{city:design.city,center:home(design.city),zoom:2,style},tile(style))
+    draw(sample,map,{city:design.city,center:home(design.city),zoom:2,style,paper:design.paper},tile(style))
     canvas.getContext('2d').drawImage(sample,110,180,300,150,0,0,300,150)
   }
+}
+document.querySelector('.backgrounds').onchange=()=>{
+  design.paper=paperColor()
+  if(map)samples()
+  redraw()
 }
 for(const [style,title] of Object.entries(styles)){
   const button=document.createElement('button')

@@ -105,7 +105,7 @@ export function prepare(data,layers) {
     minor:(layers.minor||[]).map(shape),
     credits:[source,layers.credit,'openstreetmap.org/copyright'].join('  ·  ')}
 }
-const ink='#20212b', paper='#fff8e6'
+const ink='#20212b'
 function random(seed) {
   return ()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296)
 }
@@ -174,13 +174,13 @@ function letterLine(c,text,y,size){
   }
 }
 // Paint beyond the crop for panning. Labels still lay out inside the print.
-function artwork(c,map,d,grain,pad) {
+function artwork(c,map,d,grain,pad,paper) {
   const {project,point}=frame(d)
   const pencil=d.style==='pencil'
   const detail=d.detail?.length
   const [ox,oy]=project(home(d.city))
   const left=40-pad,w=920+2*pad,h=940+2*pad
-  c.fillStyle='#f8efd6';c.fillRect(left,left,w,h)
+  c.fillStyle=paper;c.fillRect(left,left,w,h)
   const [west,north]=point(left-10,left-10),[east,south]=point(left+w+10,left+h+10)
   const visible=a=>a.right>=west&&a.left<=east&&a.bottom<=north&&a.top>=south
   const areas=map.areas.filter(visible)
@@ -216,7 +216,7 @@ function artwork(c,map,d,grain,pad) {
       c.strokeStyle=pencil?'#73213836':'#78214424';c.lineWidth=pencil?21:13;c.stroke()
       c.translate(2,-3);path(a);c.strokeStyle='#fff8da65';c.lineWidth=5;c.stroke()
       c.restore()
-      if(d.area&&d.area!==a.name){path(a);c.fillStyle='#fff8e68c';c.fill('evenodd')}
+      if(d.area&&d.area!==a.name){path(a);c.fillStyle=paper+'8c';c.fill('evenodd')}
     }
   }
   c.globalAlpha=1
@@ -339,7 +339,7 @@ function artwork(c,map,d,grain,pad) {
   if(detail&&d.labels!==false)streetNames(c,streets,reserve)
 }
 
-function compass(c){
+function compass(c,paper){
   c.save();c.translate(898,114);c.rotate(-.05)
   c.strokeStyle=ink;c.lineWidth=3;c.fillStyle=paper
   c.beginPath();c.arc(0,0,35,0,Math.PI*2);c.fill();c.stroke()
@@ -353,10 +353,10 @@ function compass(c){
 export function draw(canvas,map,d,tile,buffer) {
   const c=canvas.getContext('2d'),scale=canvas.width/1000
   const [name]=cities[d.city],pencil=d.style==='pencil'
+  const paper=d.paper??'#fffdf9'
   const grain=c.createPattern(tile,'repeat')
   c.save();c.scale(scale,scale);c.lineCap='round';c.lineJoin='round';c.textAlign='center'
   c.fillStyle=paper;c.fillRect(0,0,1000,1250)
-  c.fillStyle=grain;c.globalAlpha=.32;c.fillRect(0,0,1000,1250);c.globalAlpha=1
   const pad=buffer?(buffer.width/scale-920)/2:0
   const layer=buffer?buffer.getContext('2d'):c
   layer.save()
@@ -366,7 +366,7 @@ export function draw(canvas,map,d,tile,buffer) {
   }else{
     c.beginPath();c.rect(40,40,920,940);c.clip()
   }
-  artwork(layer,map,d,grain,pad)
+  artwork(layer,map,d,grain,pad,paper)
   layer.restore()
   function crop(dx,dy,factor=1){
     const x=pad+460-(460+dx)/factor,y=pad+470-(470+dy)/factor
@@ -375,7 +375,7 @@ export function draw(canvas,map,d,tile,buffer) {
       if(x<0||y<0||x+w>920+2*pad||y+h>940+2*pad)return false
       c.drawImage(buffer,x*scale,y*scale,w*scale,h*scale,40,40,920,940)
     }
-    if(d.compass)compass(c)
+    if(d.compass)compass(c,paper)
     c.strokeStyle=ink;c.lineWidth=pencil?2.5:4;c.strokeRect(40,40,920,940)
     c.lineWidth=1.6;c.beginPath();c.moveTo(37,44)
     c.quadraticCurveTo(295,36,963,39);c.quadraticCurveTo(956,660,961,983)
