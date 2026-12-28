@@ -384,7 +384,8 @@ export function draw(canvas,map,d,tile,buffer) {
   }
   crop(0,0)
   drawTitle(c,name,pencil)
-  c.fillStyle=ink;c.font='16px Brush';c.fillText(map.credits,500,1225,920)
+  c.fillStyle=ink;c.font='16px Brush';c.fillText(map.credits,500,1201,920)
+  c.font='19px Brush';c.fillText('www.danielpradilla.info/projects/paper-neighborhoods/',500,1229,920)
   c.restore()
   if(buffer)return (dx,dy,factor)=>{
     c.save();c.scale(scale,scale);c.lineCap='round';c.lineJoin='round';c.textAlign='center'
