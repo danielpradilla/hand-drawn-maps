@@ -7,38 +7,48 @@
 <link rel="stylesheet" href="style.css"><script type="module" src="app.mjs"></script>
 </head>
 <body>
-<header><svg viewBox="0 0 48 40" width="42" height="36" aria-hidden="true" stroke="#20212b" stroke-width="2.3" stroke-linejoin="round"><path fill="#ffbc32" d="M2 9 16 3 17 31 3 37Z"/><path fill="#ff6861" d="M16 3 31 9 32 37 17 31Z"/><path fill="#5bd5b2" d="M31 9 45 3 46 31 32 37Z"/><path d="M6 24Q12 11 22 22T41 14" stroke-dasharray="3 3" fill="none"/></svg><h1>Paper Atlas</h1>
-<span>Free illustrated maps</span><a href="https://github.com/danielpradilla/hand-drawn-maps">GitHub</a></header>
+<header><svg viewBox="0 0 48 40" width="42" height="36" aria-hidden="true" stroke="#20212b" stroke-width="2.3" stroke-linejoin="round"><path fill="#ffbc32" d="M2 9 16 3 17 31 3 37Z"/><path fill="#ff6861" d="M16 3 31 9 32 37 17 31Z"/><path fill="#5bd5b2" d="M31 9 45 3 46 31 32 37Z"/><path d="M6 24Q12 11 22 22T41 14" stroke-dasharray="3 3" fill="none"/></svg>
+<div><h1>Paper Atlas</h1><span>Free illustrated maps</span></div>
+<button id="find" aria-controls="place" aria-expanded="false">Find a place</button></header>
 <main>
-<section class="studio" aria-label="Poster preview">
-<canvas id="poster" width="1200" height="1500" tabindex="0" aria-label="Map preview. Use arrow keys to pan and plus or minus to zoom."></canvas>
-<div class="tools"><span>Drag to move</span><button id="minus" aria-label="Zoom out">−</button><input id="zoom" type="range" min="0" max="100" value="10" aria-label="Zoom"><button id="plus" aria-label="Zoom in">+</button><button id="reset">Reset view</button></div>
-</section>
-<aside>
-<div class="row"><h2>Your poster</h2><button id="surprise">Random city</button></div>
-<form id="search"><input aria-label="City or address" id="query" type="search" placeholder="Search a city or address" required maxlength="160"><button aria-label="Search"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg></button></form>
+<section class="panel" id="place" aria-label="Place">
+<form id="search"><input aria-label="City or address" id="query" type="search" placeholder="City or address" required maxlength="160"><button aria-label="Search"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg></button></form>
 <div id="results"></div><small id="notice" role="status"></small>
 <div class="pickers"><label>City<select id="city"></select></label><label>Neighborhood<select id="area" disabled></select></label></div>
 <small id="geography"></small>
-<div class="views" aria-label="Map framing"><button id="overview">City</button><button id="district">Neighborhood</button><button id="street">Street</button></div>
+<button id="surprise">Random city</button>
+</section>
+<section class="studio" aria-label="Poster preview">
+<canvas id="poster" width="1600" height="2000" tabindex="0" aria-label="Map preview. Drag or use arrow keys to pan and plus or minus to zoom."></canvas>
+</section>
+<div class="tools">
 <small id="detailStatus" role="status"></small>
+<div class="views" role="group" aria-label="Map framing"><button id="overview">City</button><button id="district">Neighborhood</button><button id="street">Street</button></div>
+<div class="zoom"><button id="minus" aria-label="Zoom out">−</button><input id="zoom" type="range" min="0" max="100" value="10" aria-label="Zoom"><button id="plus" aria-label="Zoom in">+</button><button id="reset">Reset view</button></div>
+</div>
+<div class="tabs"><button aria-controls="stylePanel" aria-expanded="false">Style</button><button aria-controls="detailsPanel" aria-expanded="false">Details</button></div>
+<div class="look">
+<section class="panel" id="stylePanel" aria-label="Style">
 <fieldset><legend>Drawing style</legend><div class="choices" id="styles"></div></fieldset>
+</section>
+<section class="panel" id="detailsPanel" aria-label="Details">
 <label for="caption">Caption</label><input id="caption" maxlength="60" autocomplete="off">
 <div class="layers">
-<label class="check"><input type="checkbox" id="labels" checked> Names</label>
-<label class="check"><input type="checkbox" id="icons" checked> Illustrations</label>
-<label class="check"><input type="checkbox" id="compass"> Compass</label>
-<label class="check"><input type="checkbox" id="heart"> Heart pin</label>
+<label><input type="checkbox" id="labels" checked> Names</label>
+<label><input type="checkbox" id="icons" checked> Illustrations</label>
+<label><input type="checkbox" id="compass"> Compass</label>
+<label><input type="checkbox" id="heart"> Heart pin</label>
 </div>
-<small id="hint" hidden>Click the map to move the heart.</small>
-<div class="print"><button id="download" disabled>Download PNG</button><small>4,000 × 5,000 px · Free, no account needed</small><small id="message" role="status"></small></div>
+<small id="hint" hidden>Click or tap the map to move the heart.</small>
 <details><summary>Map data &amp; credits</summary>
 <p id="credit"></p>
 <p>The <a href="https://gotourist.com/cities/">2025 Top 100 City Destinations Index</a> ranks tourism destinations across six criteria, not just visitor numbers. Geneva is also included.</p>
 <p>Some places use administrative or statistical districts. Estimated outlines show the areas around named places, not official borders. Zoom in to reveal more names.</p>
 <p>Landmark locations use <a href="https://www.wikipedia.org/">Wikipedia</a> and OpenStreetMap. Illustrations are symbolic and locations are approximate.</p>
 <p>This site forwards submitted addresses to <a href="https://photon.komoot.io/">Photon</a>. Street views request map tiles from <a href="https://openfreemap.org/">OpenFreeMap</a>. Captions and PNGs stay on your device.</p>
-<p>Inspired by <a href="https://roughmaps.pages.dev/">roughMaps</a>. <a href="https://github.com/danielpradilla/hand-drawn-maps/tree/main/data">Map data</a> · <a href="https://opendatacommons.org/licenses/odbl/1-0/">OSM data license (ODbL)</a></p></details>
-</aside>
+<p>Inspired by <a href="https://roughmaps.pages.dev/">roughMaps</a>. <a href="https://github.com/danielpradilla/hand-drawn-maps">Source code on GitHub</a> · <a href="https://github.com/danielpradilla/hand-drawn-maps/tree/main/data">Map data</a> · <a href="https://opendatacommons.org/licenses/odbl/1-0/">OSM data license (ODbL)</a></p></details>
+</section>
+</div>
+<div class="print"><small id="message" role="status"></small><button id="download" disabled>Download PNG</button><small>Free · 4,000 × 5,000 px<span> · No account needed</span></small></div>
 </main>
 </body></html>

@@ -3,15 +3,15 @@ const roofs=['#f27458','#ffb438','#273452','#e65785','#139e86','#ffd16a']
 const main=new Set(['motorway','primary','secondary','trunk','tertiary'])
 
 // Draw each tile inside its unbuffered bounds. Labels are placed across tile seams.
-export function streetArt(c,tiles,project,pencil){
+export function streetArt(c,tiles,project,pencil,pad){
   const labels=[]
   for(const {paths,nw,se} of tiles){
     const [x,y]=project(nw),[u,v]=project(se)
-    if(x>960||u<40||y>980||v<40)continue
+    if(x>960+pad||u<40-pad||y>980+pad||v<40-pad)continue
     c.save();c.beginPath();c.rect(x-.25,y-.25,u-x+.5,v-y+.5);c.clip()
     function draw(feature){
       const {lines,left,right,top,bottom,extent}=feature,sx=(u-x)/extent,sy=(v-y)/extent
-      if(x+left*sx>965||x+right*sx<35||y+top*sy>985||y+bottom*sy<35)return false
+      if(x+left*sx>965+pad||x+right*sx<35-pad||y+top*sy>985+pad||y+bottom*sy<35-pad)return false
       c.beginPath()
       for(const line of lines){
         c.moveTo(x+line[0].x*sx,y+line[0].y*sy)
@@ -25,14 +25,15 @@ export function streetArt(c,tiles,project,pencil){
     for(const f of paths.building)if(draw(f)){
       const k=((f.left*73856093 ^ f.bottom*19349663 ^ f.right*83492791)>>>0)%roofs.length
       c.fillStyle=roofs[k];c.fill('evenodd')
-      c.strokeStyle=paper;c.lineWidth=.85;c.stroke()
+      const large=(f.right-f.left)*(f.bottom-f.top)*((u-x)/f.extent)**2>160
+      c.strokeStyle=large?'#302541bd':paper;c.lineWidth=large?1.2:.85;c.stroke()
     }
     c.globalAlpha=1
     for(const f of paths.transportation)if(draw(f)){
       const major=main.has(f.kind)
-      c.lineWidth=major?9:f.kind==='path'?2:5
+      c.lineWidth=major?11:f.kind==='path'?1.5:4
       c.strokeStyle=paper;c.stroke()
-      if(major){c.setLineDash([6,6,2,4]);c.strokeStyle=ink;c.lineWidth=1;c.stroke();c.setLineDash([])}
+      if(major){c.setLineDash([8,6]);c.strokeStyle='#843f36a1';c.lineWidth=1.5;c.stroke();c.setLineDash([])}
     }
     c.restore()
     for(const f of paths.transportation_name){

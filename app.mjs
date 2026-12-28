@@ -7,15 +7,42 @@ const design={city:'geneva',center:home('geneva'),zoom:2,marker:null,caption:'',
 const create=(width,height)=>Object.assign(document.createElement('canvas'),{width,height})
 const textures={}, thumbs={}, cache=new Map()
 const viewButtons=document.querySelectorAll('.views button')
+const tabs=document.querySelectorAll('[aria-controls]')
+const still=create(poster.width*1.25,poster.width*1.27)
 const tile=style=>textures[style]??=texture(create,style)
 const fonts=Promise.all(['Brush','Kalam'].map(f=>document.fonts.load(`32px ${f}`)))
 let map,revision=0,searchId=0,pending=false,drag,loading=false,saving=false,fetching=false
-let detailTimer,viewId=0
+let detailTimer,viewId=0,stale=false,painted,settleTimer,crop
 
-function redraw(){
+// Narrow screens open one panel at a time. Wide screens always show them all.
+function show(id){
+  for(const tab of tabs){
+    const panel=$(tab.getAttribute('aria-controls')),open=panel.id===id
+    if(!open&&panel.contains(document.activeElement))tab.focus()
+    tab.setAttribute('aria-expanded',open)
+    panel.classList.toggle('open',open)
+  }
+}
+for(const tab of tabs)tab.onclick=()=>show(tab.getAttribute('aria-expanded')==='true'?null:tab.getAttribute('aria-controls'))
+document.addEventListener('keydown',e=>{if(e.key==='Escape')show()})
+function redraw(){stale=true;refresh()}
+function refresh(){
   if(!map||pending)return
   pending=true
-  requestAnimationFrame(()=>{pending=false;draw(poster,map,design,tile(design.style))})
+  requestAnimationFrame(()=>{pending=false;if(stale||!slide())paint()})
+}
+function paint(){
+  stale=false;clearTimeout(settleTimer)
+  crop=draw(poster,map,design,tile(design.style),still)
+  painted=design.center
+}
+// Moving the last full drawing keeps up with the pointer; a full repaint follows when it rests.
+function slide(){
+  if(!drag||!crop)return false
+  const [x,y]=frame(design).project(painted)
+  if(!crop(x-500,y-510))return false
+  clearTimeout(settleTimer);settleTimer=setTimeout(redraw,160)
+  return true
 }
 function samples(){
   const sample=create(520,650)
@@ -55,13 +82,15 @@ async function load(id){
 }
 function ready(){
   download.disabled=!map||loading||fetching||saving
-  download.textContent=saving?'Preparing PNG…':'Download PNG'
+  const label=saving?'Preparing PNG…':'Download PNG'
+  if(download.textContent!==label)download.textContent=label
+  poster.setAttribute('aria-busy',loading)
 }
 function mark(p){design.marker=p;$('heart').checked=!!p;$('hint').hidden=!p;redraw()}
 const width=()=>cities[design.city][4]
 const minZoom=1.35
 const maxZoom=()=>width()*3
-function viewChanged(){
+function viewChanged(sliding=false){
   const token=++viewId
   clearTimeout(detailTimer)
   const close=width()*2/design.zoom<=2.4
@@ -71,7 +100,7 @@ function viewChanged(){
   const status=close?'Loading streets…':''
   if($('detailStatus').textContent!==status)$('detailStatus').textContent=status
   if(!close)design.detail=null
-  redraw()
+  if(sliding)refresh();else redraw()
   if(close)detailTimer=setTimeout(async()=>{
     try{
       const detail=await streets(frame(design).point)
@@ -92,6 +121,7 @@ function zoom(z){
   viewChanged()
 }
 function focusArea(index){
+  show()
   $('area').value=index
   const area=map.areas[index]
   if(!area)return reset()
@@ -133,6 +163,7 @@ async function select(id,point=null){
   }catch(e){
     if(rev!==revision)return
     $('city').value=design.city;$('notice').textContent=`Could not draw ${cityName(id)}. Please retry.`
+    show('place')
     console.error(e)
   }finally{
     if(rev===revision){loading=false;$('area').disabled=!map;ready()}
@@ -146,7 +177,7 @@ $('surprise').onclick=()=>{
 }
 function result(label,choose){
   const button=document.createElement('button');button.textContent=label
-  button.onclick=()=>{query.value=label;results.replaceChildren();$('notice').textContent='';choose()}
+  button.onclick=()=>{query.value=label;show();results.replaceChildren();$('notice').textContent='';choose()}
   results.append(button)
 }
 query.oninput=()=>{
@@ -159,7 +190,7 @@ $('search').onsubmit=async e=>{
   e.preventDefault();const text=query.value.trim(),token=++searchId
   results.replaceChildren();if(!text)return
   const match=ids.find(id=>[id,norm(cities[id][0])].includes(norm(text)))
-  if(match)return select(match)
+  if(match){show();return select(match)}
   const index=map?.areas.findIndex(a=>a.name===text||(norm(text)&&norm(a.name)===norm(text)))
   if(index>=0)return focusArea(index)
   $('notice').textContent='Looking up address…'
@@ -194,10 +225,12 @@ function pan(p){
   const [x,y]=p
   if(!map?.areas.some(a=>a.left<=x&&x<=a.right&&a.bottom<=y&&y<=a.top))return
   design.center=p
-  if(design.area)clearArea()
-  viewChanged()
+  const named=design.area
+  if(named)clearArea()
+  viewChanged(drag&&!named)
 }
 poster.onpointerdown=e=>{
+  show()
   if(!map||drag||e.button!==0)return
   poster.setPointerCapture(e.pointerId)
   drag={id:e.pointerId,x:e.clientX,y:e.clientY,scale:1000/poster.getBoundingClientRect().width,point:frame(design).point,moved:false}
@@ -215,9 +248,11 @@ poster.onpointerup=e=>{
     const r=poster.getBoundingClientRect(),x=(e.clientX-r.left)*1000/r.width,y=(e.clientY-r.top)*1250/r.height
     if(x>60&&x<940&&y>60&&y<960)mark(drag.point(x,y))
   }
+  const {moved}=drag
   drag=null
+  if(moved)redraw()
 }
-poster.onlostpointercapture=e=>{if(drag?.id===e.pointerId)drag=null}
+poster.onlostpointercapture=e=>{if(drag?.id===e.pointerId){drag=null;redraw()}}
 poster.onkeydown=e=>{
   const move={ArrowLeft:[-50,0],ArrowRight:[50,0],ArrowUp:[0,-50],ArrowDown:[0,50]}[e.key]
   if(move){e.preventDefault();pan(frame(design).point(500+move[0],510+move[1]))}

@@ -3,6 +3,8 @@ import iberia from './iberia.mjs'
 import canals from './canals.mjs'
 import metro from './metro.mjs'
 import leman from './leman.mjs'
+import signatures from './signatures.mjs'
+import travel from './illustrations.mjs'
 import worldArt from './world-art.mjs'
 import sights from './sights.json' with {type:'json'}
 
@@ -75,64 +77,8 @@ function doodle(...shapes) {
   };
 }
 
-const jetDEau = doodle(
-  ['M-3 31 C-3 12 -5 -8 -9 -22 C-14 -24 -14 -30 -10 -32 C-12 -39 -4 -45 2 -42 C8 -45 15 -40 15 -34 C21 -33 23 -26 20 -22 C26 -19 26 -12 23 -9 C28 -5 27 2 23 4 C26 9 23 15 19 14 C15 13 15 7 13 2 C10 -5 8 -10 6 -13 C5 0 5 16 6 31 Z', SKY],
-  ['M1.5 27 C1.5 8 0 -14 -3 -34', null, 3.6, CREAM],
-  ['M4 -35 C11 -28 15 -17 18 -5 M7 -23 C11 -16 14 -7 18 4', null, 2.6, CREAM],
-  ['M13 14 L13.5 18 M20 22 L20.5 25 M28 13 L28.5 17 M-14 -14 L-14.5 -10 M-12 -1 L-12.5 3', null, 3, BLUE],
-  ['M-40 23 L-23 23 Q-25 31 -30 31 L-35 31 Q-39 30 -40 23 Z', RED],
-  ['M-31 22 L-31 -4 Q-42 8 -42 18 L-31 18', CREAM],
-  ['M-28 18 L-28 1 Q-22 9 -21 17 Z', YELLOW, 2.2],
-  ['M-43 34 Q-37 28 -30 33 Q-22 38 -15 32 Q-7 27 1 33 Q9 38 17 32 Q25 28 31 33 Q37 37 43 32 L41 43 L-41 43 Z', BLUE],
-  ['M-32 39 Q-26 36 -20 39 M-2 39 Q5 42 11 39 M24 39 Q29 37 33 39', null, 2.2, CREAM],
-);
-
-const saintPierre = doodle(
-  ['M-6 -10 L0 -44 L6 -10 Z', TEAL],
-  ['M1 -31 L3 -13', null, 2, MINT],
-  ['M-35 42 L-34 -15 L-11 -15 L-11 42 Z', STONE],
-  ['M11 42 L11 -20 L34 -20 L35 42 Z', STONE],
-  ['M-37 -15 L-32 -23 L-14 -23 L-9 -15 Z', BROWN],
-  ['M9 -20 L22 -34 L37 -20 Z', BROWN],
-  ['M-11 -10 L11 -10 L11 8 L-11 8 Z', CREAM],
-  ['O0 0 4.5', YELLOW, 2.2],
-  ['M-28 3 L-28 -5 Q-26 -10 -24 -5 L-24 3 Z M-20 3 L-20 -5 Q-18 -10 -16 -5 L-16 3 Z M17 0 L17 -9 Q19 -14 21 -9 L21 0 Z M26 0 L26 -9 Q28 -14 30 -9 L30 0 Z', INK, 0.8],
-  ['M-18 42 L-18 21 L18 21 L18 42 Z', CREAM],
-  ['M-22 21 L0 8 L22 21 Z', CREAM],
-  ['O0 16.5 1.8', RED, 0],
-  ['M-4 42 L-4 31 Q0 26 4 31 L4 42 Z', RED, 2.2],
-  ['M-13 23 L-13 41 M-8 23 L-8 41 M8 23 L8 41 M13 23 L13 41', null, 2.4],
-  ['M-39 43 L39 43', null, 3],
-);
-
-const eiffel = doodle(
-  ['M0 -36 L0 -44', null, 2.4],
-  ['M1 -43 L14 -40 L1 -35 Z', RED, 2],
-  ['M-3 -34 L3 -34 C4 -14 8 2 14 15 C18 25 25 35 32 42 L16 42 C13 32 7 27 0 27 C-7 27 -13 32 -16 42 L-32 42 C-25 35 -18 25 -14 15 C-8 2 -4 -14 -3 -34 Z', '#e28a4f'],
-  ['M-4 9 L0 -10 L4 9 Z', CREAM, 2.2],
-  ['M-9 13 L9 23 M9 13 L-9 23 M-22 37 L-13 27 M-24 32 L-17 40 M22 37 L13 27 M24 32 L17 40 M-3 -17 L3 -23 M-3 -23 L3 -17', null, 1.9],
-  ['M-13 8 L13 8 L14 13 L-14 13 Z', YELLOW, 2.3],
-  ['M-20 22 L20 22 L22 27 L-22 27 Z', YELLOW, 2.3],
-  ['M-5 -35 L5 -35 L5 -30 L-5 -30 Z', YELLOW, 2.2],
-  ['M-38 43 L-12 43 M12 43 L38 43', null, 3, GREEN],
-);
-
-const sacreCoeur = doodle(
-  ['M-38 11 L-38 -4 L-19 -4 L-19 11 Z M19 11 L19 -4 L38 -4 L38 11 Z', CREAM],
-  ['M-39 -4 C-39 -14 -33 -21 -28.5 -25 C-24 -21 -18 -14 -18 -4 Z M18 -4 C18 -14 24 -21 28.5 -25 C33 -21 39 -14 39 -4 Z', SKY],
-  ['M-14 11 L-14 -10 L14 -10 L14 11 Z', CREAM],
-  ['M-16 -10 C-17 -24 -8 -33 -4 -37 L4 -37 C8 -33 17 -24 16 -10 Z', SKY],
-  ['M-4 -37 Q0 -46 4 -37 Z', YELLOW, 2.2],
-  ['M-7 -14 C-7 -22 -4 -29 -1 -32 M6 -14 C6 -20 5 -25 3 -29 M-31 -8 Q-31 -14 -28 -18 M26 -8 Q26 -14 28 -18', null, 2.2, CREAM],
-  ['M-9 1 L-9 -5 M-3 1 L-3 -5 M3 1 L3 -5 M9 1 L9 -5 M-32 4 L-32 1 M-25 4 L-25 1 M25 4 L25 1 M32 4 L32 1', null, 2.8],
-  ['M-40 32 L-40 9 L40 9 L40 32 Z', CREAM],
-  ['M-19 32 L-19 11 L0 3 L19 11 L19 32 Z', CREAM],
-  ['M-14 32 L-14 22 Q-10 15 -6 22 L-6 32 Z M-4 32 L-4 22 Q0 14 4 22 L4 32 Z M6 32 L6 22 Q10 15 14 22 L14 32 Z', RED, 2],
-  ['M-34 26 L-34 19 M-27 26 L-27 19 M27 26 L27 19 M34 26 L34 19', null, 3],
-  ['M-43 43 Q-44 33 -35 33 Q-30 28 -24 34 L-13 34 L-15 43 Z M43 43 Q44 33 35 33 Q30 28 24 34 L13 34 L15 43 Z', GREEN],
-  ['M-13 34 L13 34 L15 43 L-15 43 Z', STONE],
-  ['M-10 38.5 L10 38.5', null, 1.8],
-);
+const paints = {doodle,INK,CREAM,STONE,RED,YELLOW,BLUE,SKY,TEAL,MINT,GREEN,PINK,BROWN}
+const {jetDEau, saintPierre, eiffel, sacreCoeur, tokyo} = signatures(paints)
 
 const bigBen = doodle(
   ['M0 -36 L0 -43.5', null, 2.6],
@@ -378,10 +324,13 @@ export const landmarks = {
   ],
 };
 
-const paints = {doodle,INK,CREAM,STONE,RED,YELLOW,BLUE,SKY,TEAL,MINT,GREEN,PINK,BROWN}
 const symbols=worldArt(paints)
+const artwork={...travel(paints),tokyo}
 for(const [id,places] of Object.entries(sights)){
-  landmarks[id]=places.map(({point,kind,name})=>({point,name,draw:symbols[kind],scale:.84}))
+  landmarks[id]=places.map(({point,kind,name})=>{
+    const draw=artwork[id]?.[name]
+    return {point,name,draw:draw??symbols[kind],signature:!!draw}
+  }).sort((a,b)=>b.signature-a.signature)
 }
 for(const collection of [iberia,canals,metro,leman]){
   for(const [city,icons] of Object.entries(collection(paints))){

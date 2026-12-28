@@ -17,11 +17,18 @@ for(const city in cities){
   const map=prepare(data,read('-layers'))
   assert(map.areas.length>=2,`${city}: no selectable neighborhoods`)
   assert(landmarks[city].length>=2&&landmarks[city].every(p=>typeof p.draw==='function'),`${city}: missing artwork`)
+  const local=landmarks[city].filter(p=>p.signature!==false)
+  const projection=frame({city,center:home(city),zoom:2})
+  assert(local.some(({point})=>{
+    const [x,y]=projection.project(point)
+    return x>=74&&x<=926&&y>=74&&y<=946
+  }),`${city}: no local illustration inside default crop`)
   districts+=map.areas.length
   if(data.approximate)estimated++
   const center=home(city)
   for(const area of map.areas){
     assert(area.anchors.every(p=>contains(area,p)),`${city}: misplaced ${area.name}`)
+    assert(Number.isFinite(area.span)&&area.span>0,`${city}: no space for ${area.name}`)
     assert(Number.isInteger(area.color)&&area.color>=0&&area.color<6&&area.name.trim(),`${city}: invalid neighborhood`)
   }
   const moving={city,center,zoom:2}
@@ -49,5 +56,15 @@ for(const city in cities){
     images.add(pixels.reduce((sum,n)=>sum+n,0))
   }
   assert.equal(images.size,2)
+  if(city==='geneva'){
+    const ctx=canvas.getContext('2d')
+    const scroll=draw(canvas,map,{city,center,zoom:2,caption:'',style:'pop',compass:true},tiles[0],createCanvas(250,254))
+    const strip=()=>ctx.getImageData(15,70,95,60).data
+    const before=strip(),title=ctx.getImageData(0,200,200,50).data
+    assert(scroll(100,0))
+    assert.deepEqual(ctx.getImageData(35,70,95,60).data,before)
+    assert.deepEqual(ctx.getImageData(0,200,200,50).data,title)
+    assert(!scroll(200,0))
+  }
 }
 console.log(`${Object.keys(cities).length} cities · ${districts} districts · ${estimated} cities using estimates · both styles passed`)
