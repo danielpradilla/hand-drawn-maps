@@ -352,7 +352,7 @@ function compass(c){
 
 export function draw(canvas,map,d,tile,buffer) {
   const c=canvas.getContext('2d'),scale=canvas.width/1000
-  const [name,country]=cities[d.city],pencil=d.style==='pencil'
+  const [name]=cities[d.city],pencil=d.style==='pencil'
   const grain=c.createPattern(tile,'repeat')
   c.save();c.scale(scale,scale);c.lineCap='round';c.lineJoin='round';c.textAlign='center'
   c.fillStyle=paper;c.fillRect(0,0,1000,1250)
@@ -384,8 +384,7 @@ export function draw(canvas,map,d,tile,buffer) {
   }
   crop(0,0)
   drawTitle(c,name,pencil)
-  c.fillStyle=ink;c.font='37px Kalam';c.fillText(d.caption.trim()||d.area||country,500,1181,892)
-  c.font='16px Brush';c.fillText(map.credits,500,1225,920)
+  c.fillStyle=ink;c.font='16px Brush';c.fillText(map.credits,500,1225,920)
   c.restore()
   if(buffer)return (dx,dy,factor)=>{
     c.save();c.scale(scale,scale);c.lineCap='round';c.lineJoin='round';c.textAlign='center'

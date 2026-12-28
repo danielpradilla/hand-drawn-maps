@@ -3,7 +3,7 @@ import {streets} from './vendor/streets.mjs'
 
 const $=id=>document.getElementById(id)
 const poster=$('poster'), download=$('download'), query=$('query'), results=$('results')
-const design={city:'geneva',center:home('geneva'),zoom:2,marker:null,caption:'',style:'pop'}
+const design={city:'geneva',center:home('geneva'),zoom:2,marker:null,style:'pop'}
 const create=(width,height)=>Object.assign(document.createElement('canvas'),{width,height})
 const textures={}, thumbs={}, cache=new Map()
 const viewButtons=document.querySelectorAll('.views button')
@@ -48,7 +48,7 @@ function slide(){
 function samples(){
   const sample=create(520,650)
   for(const [style,canvas] of Object.entries(thumbs)){
-    draw(sample,map,{city:design.city,center:home(design.city),zoom:2,style,caption:''},tile(style))
+    draw(sample,map,{city:design.city,center:home(design.city),zoom:2,style},tile(style))
     canvas.getContext('2d').drawImage(sample,110,180,300,150,0,0,300,150)
   }
 }
@@ -135,7 +135,6 @@ function focusArea(index){
   if(!area)return reset()
   design.center=area.label
   design.area=area.name
-  $('caption').placeholder=area.name
   const [x,y]=area.label
   const radiusKm=111.32*Math.max(y-area.bottom,area.top-y,Math.cos(y*Math.PI/180)*Math.max(x-area.left,area.right-x))
   zoom(Math.max(2.8,Math.min(width()*.72,width()/(radiusKm*1.25))))
@@ -143,7 +142,6 @@ function focusArea(index){
 function clearArea(){
   $('area').value=''
   design.area=''
-  $('caption').placeholder=cities[design.city][1]
 }
 function reset(){design.center=home(design.city);clearArea();zoom(2)}
 function credit(data,layers){
@@ -221,7 +219,6 @@ $('search').onsubmit=async e=>{
     if(token===searchId)$('notice').textContent=seen.size?'Select a result to mark it.':'No match in the mapped areas. Include the city in your address.'
   }catch{if(token===searchId)$('notice').textContent='Address lookup unavailable. Select a city and place a heart manually.'}
 }
-$('caption').oninput=e=>{design.caption=e.target.value;redraw()}
 $('heart').onchange=e=>mark(e.target.checked?design.center:null)
 for(const key of ['labels','icons','compass'])$(key).onchange=e=>{design[key]=e.target.checked;redraw()}
 $('zoom').oninput=e=>zoom(minZoom*(maxZoom()/minZoom)**(+e.target.value/100))

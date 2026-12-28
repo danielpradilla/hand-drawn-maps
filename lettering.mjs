@@ -43,7 +43,7 @@ export function makeTitle(parse,trace,ink){
     const word=[...name.toUpperCase()].map(ch=>glyphs[ch])
     const width=word.reduce((total,g)=>total+g.width+12,-12)
     const scale=Math.min(1.16,740/width)
-    ctx.save();ctx.translate(500,1067);ctx.scale(scale,Math.min(1,scale*1.35))
+    ctx.save();ctx.translate(500,1096);ctx.scale(scale,Math.min(1,scale*1.35))
     let x=-width/2
     for(const [i,{width:w,steps}] of word.entries()){
       const mid=x+w/2, t=mid/width
@@ -59,7 +59,7 @@ export function makeTitle(parse,trace,ink){
     }
     ctx.restore()
     for(const side of [-1,1]){
-      ctx.save();ctx.translate(500+side*(width*scale/2+40),1066);ctx.scale(side,1)
+      ctx.save();ctx.translate(500+side*(width*scale/2+40),1096);ctx.scale(side,1)
       ctx.fillStyle=ink
       for(const i of [-1,0,1]){
         ctx.save();ctx.translate(0,i*17);ctx.rotate(i*.54)

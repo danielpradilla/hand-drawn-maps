@@ -40,12 +40,12 @@ for(const city in cities){
   }
   const images=new Set()
   for(const [index,style] of Object.keys(styles).entries()){
-    const d={city,center,caption:'À la maison',marker:center,zoom:2,style}
+    const d={city,center,marker:center,zoom:2,style}
     const {point,project}=frame(d)
     assert.deepEqual(point(...project(center)),center)
     draw(canvas,map,d,tiles[index])
     const ctx=canvas.getContext('2d')
-    const title=ctx.getImageData(0,197,200,30).data
+    const title=ctx.getImageData(0,204,200,30).data
     let ink=0
     for(let i=0;i<title.length;i+=4)if(title[i]<90)ink++
     assert(ink>350,`${city}: missing city lettering`)
@@ -58,7 +58,7 @@ for(const city in cities){
   assert.equal(images.size,2)
   if(city==='geneva'){
     const ctx=canvas.getContext('2d')
-    const scroll=draw(canvas,map,{city,center,zoom:2,caption:'',style:'pop',compass:true},tiles[0],createCanvas(250,254))
+    const scroll=draw(canvas,map,{city,center,zoom:2,style:'pop',compass:true},tiles[0],createCanvas(250,254))
     const strip=()=>ctx.getImageData(15,70,95,60).data
     const before=strip(),title=ctx.getImageData(0,200,200,50).data
     assert(scroll(100,0))
