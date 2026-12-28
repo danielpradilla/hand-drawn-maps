@@ -33,7 +33,7 @@ CITIES = {
 
 
 def get(url):
-    req = urllib.request.Request(url, headers={"User-Agent": "hand-drawn-maps/1.0"})
+    req = urllib.request.Request(url, headers={"User-Agent": "paper-neighborhoods/1.0"})
     with urllib.request.urlopen(req, timeout=60) as r:
         body = r.read()
     return gzip.decompress(body) if body[:2] == b"\x1f\x8b" else body

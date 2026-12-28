@@ -203,7 +203,7 @@ $('search').onsubmit=async e=>{
   if(index>=0)return focusArea(index)
   $('notice').textContent='Looking up address…'
   try{
-    const reply=await fetch('search.php',{method:'POST',headers:{'X-Paper-Atlas':'address'},body:new URLSearchParams({q:text}),signal:AbortSignal.timeout(15000)})
+    const reply=await fetch('search.php',{method:'POST',headers:{'X-Paper-Neighborhoods':'address'},body:new URLSearchParams({q:text}),signal:AbortSignal.timeout(15000)})
     if(token!==searchId)return
     if(reply.status===429){$('notice').textContent='Please wait a second, then search again.';return}
     if(!reply.ok)throw Error('Address lookup unavailable')
@@ -308,7 +308,7 @@ poster.onkeydown=e=>{
 download.onclick=async()=>{
   saving=true;ready();$('message').textContent=''
   try{
-    const canvas=create(4000,5000),filename=design.city+'-poster.png'
+    const canvas=create(4000,5000),filename=`paper-neighborhoods-${design.city}.png`
     draw(canvas,map,design,tile(design.style))
     const blob=await new Promise(resolve=>canvas.toBlob(resolve))
     if(!blob)throw Error('PNG export failed. Try another browser.')

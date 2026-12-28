@@ -1,4 +1,5 @@
 {
+  "name": "paper-neighborhoods",
   "private": true,
   "scripts": {
     "bundle": "esbuild tools/streets.mjs --bundle --format=esm --minify --outfile=vendor/streets.mjs",

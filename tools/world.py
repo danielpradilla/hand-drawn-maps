@@ -17,8 +17,8 @@ from shapely.ops import unary_union
 from layers import CREDIT, DATA, Z, get, lonlat, parts, serialise, tile_of
 
 ROOT = DATA.parent
-CACHE = Path('/tmp/atlas-tiles')
-PLACES = Path('/tmp/atlas-places')
+CACHE = Path('/tmp/paper-neighborhoods-tiles')
+PLACES = Path('/tmp/paper-neighborhoods-places')
 ORIGINAL = {'geneva', 'paris', 'london', 'newyork', 'madrid', 'barcelona', 'berlin', 'amsterdam'}
 # Tokyo's wards appear as cities in the tile schema.
 PLACE_CLASSES = {'neighbourhood', 'neighborhood', 'quarter', 'suburb', 'district', 'village',

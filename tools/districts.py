@@ -5,7 +5,7 @@
 """Generate named district maps from Overture and the OpenFreeMap tile extracts.
 
 Run after the layer extraction: uv run tools/districts.py [city ...]
-Inputs: destinations.json, /tmp/atlas-places/{city}.json and data/{city}-layers.json.
+Inputs: destinations.json, /tmp/paper-neighborhoods-places/{city}.json and data/{city}-layers.json.
 Run with --fetch-overture [city ...] first to cache the real division polygons.
 """
 import json
@@ -28,7 +28,7 @@ from layers import get
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
-EXTRACTS = Path("/tmp/atlas-places")
+EXTRACTS = Path("/tmp/paper-neighborhoods-places")
 ORIGINAL = {"geneva", "paris", "london", "newyork", "madrid", "barcelona", "berlin", "amsterdam"}
 CREDIT = "© OpenStreetMap contributors · © OpenMapTiles · OpenFreeMap; estimated neighbourhood boundaries"
 SOURCE = "https://openfreemap.org/"
@@ -85,7 +85,7 @@ def detailed_places(extent, zoom):
 
 
 def overture_path(city_id):
-    return EXTRACTS.parent / f"atlas-areas-{city_id}.json"
+    return EXTRACTS.parent / f"paper-neighborhoods-areas-{city_id}.json"
 
 
 def frame(city):
